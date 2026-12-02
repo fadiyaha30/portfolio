@@ -6,10 +6,10 @@ import { useEffect, useRef, useState } from "react";
 import LanguageSwitcher from "./LanguageSwitcher";
 
 const links = [
+  { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
   { id: "work", label: "Projects" },
   { id: "skills", label: "Skills" },
-  { id: "about", label: "About" },
   { id: "education", label: "Education" },
   { id: "certifications", label: "Certifications" },
   { id: "contact", label: "Contact" },

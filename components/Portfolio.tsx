@@ -20,10 +20,10 @@ export default function Portfolio({ locale }: LocalizedProps) {
       <main className="max-w-225 m-auto inset:mx-[8%] phone:mx-4" id="main" tabIndex={-1}>
         <Hero locale={locale} />
         <Achievements locale={locale} />
+        <About locale={locale} />
         <Experience locale={locale} />
         <Projects locale={locale} />
         <Skills locale={locale} />
-        <About locale={locale} />
         <Education locale={locale} />
         <Certifications locale={locale} />
         <Contact locale={locale} />

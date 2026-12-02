@@ -60,7 +60,7 @@ export default function Skills({ locale }: LocalizedProps) {
   return (
     <section id="skills" tabIndex={-1} className="section py-8 px-0 compact:py-[1.375rem]">
       <div className="section-heading flex items-center gap-[0.8125rem] mb-[1.375rem]">
-        <span className="number text-[0.625rem] text-[color:var(--muted)]" aria-hidden="true">03</span>
+        <span className="number text-[0.625rem] text-[color:var(--muted)]" aria-hidden="true">04</span>
         <h2 className="font-[550] text-[1.375rem] tracking-[-0.0375rem] m-0 compact:text-[1.25rem]">{t("Tools & technologies")}</h2>
       </div>
       <div className="glass rounded-[1rem] mb-5 px-6 py-5 compact:p-5 phone:p-4">
