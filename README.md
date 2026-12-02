@@ -2,7 +2,7 @@
 
 Fadiyah Adiningsih’s bilingual software engineering portfolio, built with TypeScript, React, Tailwind CSS, and the Next.js App Router. English is available at `/` and Japanese at `/ja`. The header language switcher keeps a valid section link across locales.
 
-The page leads with the hero, Selected Achievements, and Professional Experience, followed by Personal Projects, Skills and AI-Assisted Engineering, About Me, Education and Academic Research, Certifications & Languages, Contact, and the footer. Futari is featured as a live collaborative JLPT N3 study app. Travel Log is an in-development private diary with a live preview. English and Japanese résumés are available by email request.
+The page leads with the hero, Selected Achievements, About Me, and Professional Experience, followed by Personal Projects, Skills and AI-Assisted Engineering, Education and Academic Research, Certifications & Languages, Contact, and the footer. Futari is featured as a live collaborative JLPT N3 study app. Travel Log is an in-development private diary with a live preview. English and Japanese résumés are available by email request.
 
 ## Development
 

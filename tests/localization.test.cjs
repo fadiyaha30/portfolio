@@ -44,7 +44,7 @@ for (const locale of ['en', 'ja']) {
     const html = renderToStaticMarkup(React.createElement(Document, { locale },
       React.createElement(Portfolio, { locale })));
     assert.ok(html.includes(`<html lang="${locale}">`));
-    const skills = html.slice(html.indexOf('<section id="skills"'), html.indexOf('<section id="about"'));
+    const skills = html.slice(html.indexOf('<section id="skills"'), html.indexOf('<section id="education"'));
     assert.match(skills, /id="skills-grid"/);
     assert.equal([...skills.matchAll(/class="skill-card /g)].length, 7);
     assert.equal([...skills.matchAll(/aria-controls="skills-grid"/g)].length, 8);
@@ -69,7 +69,7 @@ for (const locale of ['en', 'ja']) {
     const hero = html.slice(html.indexOf('<section class="hero '), html.indexOf('<section id="achievements"'));
     assert.match(hero, locale === 'ja' ? /2024年から本番環境で稼働するアプリケーション/ : /production applications since 2024/);
     assert.match(hero, /datetime="2024-04"/i);
-    const achievements = html.slice(html.indexOf('<section id="achievements"'), html.indexOf('<section id="experience"'));
+    const achievements = html.slice(html.indexOf('<section id="achievements"'), html.indexOf('<section id="about"'));
     const experience = html.slice(html.indexOf('<section id="experience"'), html.indexOf('<section id="work"'));
     const evaluationName = locale === 'ja' ? '360度評価SaaS' : '360° Employee Evaluation SaaS';
     assert.ok(achievements.includes(evaluationName) && experience.includes(evaluationName));
@@ -85,9 +85,11 @@ for (const locale of ['en', 'ja']) {
     assert.ok(hero.includes(`href="#contact">${resumeLabel}`));
     assert.ok(hero.includes('href="mailto:fayadin.work@gmail.com"'));
     assert.ok(hero.includes('href="https://github.com/fadiyaha30"'));
-    const sectionOrder = ['home', 'achievements', 'experience', 'work', 'skills', 'about', 'education', 'certifications', 'contact'];
+    const sectionOrder = ['home', 'achievements', 'about', 'experience', 'work', 'skills', 'education', 'certifications', 'contact'];
     assert.deepEqual([...html.matchAll(/<section\b[^>]*\bid="([^"]+)"/g)].map(match => match[1]), sectionOrder);
     assert.deepEqual([...navigation.matchAll(/href="#([^"]+)"/g)].map(match => match[1]), sectionOrder.slice(2));
+    const numbers = [...html.matchAll(/class="number [^"]+" aria-hidden="true">(\d{2})<\/span>/g)];
+    assert.deepEqual(numbers.map(match => match[1]), ['01', '02', '03', '04', '05', '06']);
     const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
     for (const [, target] of html.matchAll(/href="#([^"]+)"/g)) {
       assert.equal(ids.filter(id => id === target).length, 1, `Anchor #${target} must have one target`);
@@ -199,7 +201,7 @@ test('header tracks anchor offsets and closes its mobile menu on Escape or navig
   let focused;
   const listeners = new Map();
   const effects = [];
-  const tops = { home: -1000, experience: 96, work: 900 };
+  const tops = { home: -1000, about: 96, experience: 400, work: 900 };
   const document = {
     documentElement: { scrollHeight: 2400 },
     getElementById: id => ({
@@ -238,6 +240,11 @@ test('header tracks anchor offsets and closes its mobile menu on Escape or navig
   const menu = children => children.find(child => child.type === 'button');
   const nav = children => children.find(child => child.type === 'nav').props.children;
   const current = children => nav(children).find(a => a.props['aria-current'])?.props.href;
+  assert.equal(current(render()), '#about');
+  tops.about = -300;
+  tops.experience = 96;
+  listeners.get('scroll')();
+  frame();
   assert.equal(current(render()), '#experience');
   window.scrollY = 2100;
   listeners.get('scroll')();

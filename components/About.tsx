@@ -5,7 +5,7 @@ export default function About({ locale }: LocalizedProps) {
   return (
     <section id="about" tabIndex={-1} className="section py-8 px-0 compact:py-[1.375rem]">
       <div className="section-heading flex items-center gap-[0.8125rem] mb-[1.375rem]">
-        <span className="number text-[0.625rem] text-[color:var(--muted)]" aria-hidden="true">04</span>
+        <span className="number text-[0.625rem] text-[color:var(--muted)]" aria-hidden="true">01</span>
         <h2 className="font-[550] text-[1.375rem] tracking-[-0.0375rem] m-0 compact:text-[1.25rem]">{t("About me")}</h2>
       </div>
       <div className="about-grid grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] gap-[3.125rem] items-start compact:grid-cols-1 compact:gap-[1.375rem]">

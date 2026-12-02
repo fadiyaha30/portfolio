@@ -109,7 +109,7 @@ export default function Experience({ locale }: LocalizedProps) {
   return (
     <section id="experience" tabIndex={-1} className="section py-8 px-0 compact:py-[1.375rem]">
       <div className="section-heading flex flex-wrap items-baseline gap-x-[0.8125rem] gap-y-1 mb-[1.375rem]">
-        <span className="number text-[0.625rem] text-[color:var(--muted)]" aria-hidden="true">01</span>
+        <span className="number text-[0.625rem] text-[color:var(--muted)]" aria-hidden="true">02</span>
         <h2 className="font-[550] text-[1.375rem] tracking-[-0.0375rem] m-0 compact:text-[1.25rem]">{t("Professional Experience")}</h2>
         <p className="section-aside m-0 ml-auto text-[0.6875rem] text-[color:var(--muted)] compact:ml-0 compact:basis-full">{t("Building, improving, and delivering production software.")}</p>
       </div>
