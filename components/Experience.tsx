@@ -10,13 +10,13 @@ type CompanyProject = {
   role: Message;
   period: Message;
   team?: Message;
-  scope: Message;
+  featureLink?: { href: string; label: Message };
+  detailsLabel?: Message;
   summary: Message;
   items: Message[];
   tags: string[];
 };
 
-// Order, periods, team sizes, and scope follow the 職務経歴書.
 const piaryProjects: CompanyProject[] = [
   {
     title: "Aeta — Pregnancy & Healthcare Information",
@@ -26,10 +26,10 @@ const piaryProjects: CompanyProject[] = [
     role: "Primary Developer",
     period: "Apr 2024 — Present",
     team: "Team of 2",
-    scope: "Scope: requirements, design, implementation, testing, release, and maintenance",
-    summary: "As the primary developer, I handle Aeta’s development across frontend and backend. Most of my work comes from sales team requests: they consult with me before any new feature or fix, so I help shape what gets built as well as building, improving, and maintaining it.",
+    summary: "Planned, built, and launched a pregnancy weight calculator that ranked #1 in monthly on-site page views.",
+    featureLink: { href: "https://www.aeta-baby.jp/weight-calculation", label: "Open the pregnancy weight calculator" },
     items: [
-      "Planned, built, and launched a pregnancy weight calculator that ranked #1 in monthly on-site page views.",
+      "Lead frontend and backend development, working with the sales team to clarify requirements and shape new features and fixes.",
       "Developed and improved Strapi-based management for articles and medical supervisor profiles.",
       "Improved article cards, related-article display, and content previews.",
       "Fixed bugs, improved the UI, and handled ongoing maintenance.",
@@ -38,35 +38,14 @@ const piaryProjects: CompanyProject[] = [
     tags: ["Next.js", "React", "TypeScript", "Strapi", "GA4", "Vercel", "Heroku"],
   },
   {
-    title: "PIARY FAQ — Help Site",
-    id: "experience-piary-faq",
-    href: "https://help.piary.jp/",
-    context: "A FAQ help site with an admin panel for managing its content.",
-    role: "Sole Developer",
-    period: "Dec 2024 — Present",
-    scope: "Scope: design, implementation, testing, release, and maintenance",
-    summary: "I built the FAQ site and its admin panel from scratch on my own with Next.js and TypeScript. I implemented database integration with Prisma, authentication with NextAuth.js, and role-based access control, creating a system for managing and operating FAQ content.",
-    items: [
-      "Built the FAQ site and admin panel from scratch.",
-      "Implemented FAQ content display and management features.",
-      "Implemented authentication with NextAuth.js.",
-      "Implemented access control based on user roles.",
-      "Improved existing features, fixed bugs, and handled maintenance.",
-      "Handled deployments with Coolify, following the standard release procedure.",
-    ],
-    tags: ["Next.js", "TypeScript", "Prisma", "NextAuth.js", "Coolify"],
-  },
-  {
     title: "360° Employee Evaluation SaaS",
     id: "experience-360-evaluation",
     context: "A multi-tenant SaaS for self, peer, and manager evaluations, with results that HR can compare over time.",
     role: "Primary Developer",
     period: "Dec 2025 — Present",
     team: "Team of 3",
-    scope: "Scope: design, implementation, testing, release and deployment, and maintenance",
-    summary: "I joined partway through development and became the primary developer. I designed and built the Operator Admin area on my own, bringing organization management, administrator invitations, and role-based access control together in one place.",
+    summary: "Joined the multi-tenant SaaS project mid-development and became its primary developer. Independently designed and implemented the Operator Admin area.",
     items: [
-      "Designed and built the Operator Admin area for operators.",
       "Implemented organization creation and management, and invitations for initial administrators.",
       "Implemented access control based on user roles.",
       "Implemented and tested proxy login using temporary sessions.",
@@ -76,22 +55,50 @@ const piaryProjects: CompanyProject[] = [
     tags: ["Next.js", "TypeScript", "Supabase", "Coolify"],
   },
   {
+    title: "PIARY FAQ — Help Site",
+    id: "experience-piary-faq",
+    href: "https://help.piary.jp/",
+    context: "A FAQ help site with an admin panel for managing its content.",
+    role: "Sole Developer",
+    period: "Dec 2024 — Present",
+    summary: "Independently designed, built, tested, and released the production FAQ site and its content management panel.",
+    items: [
+      "Integrated the database with Prisma to support FAQ display and content management.",
+      "Implemented authentication with NextAuth.js.",
+      "Implemented access control based on user roles.",
+      "Handled deployments with Coolify, following the standard release procedure.",
+      "Improved existing features, fixed bugs, and handled maintenance.",
+    ],
+    tags: ["Next.js", "TypeScript", "Prisma", "NextAuth.js", "Coolify"],
+  },
+  {
     title: "Web Invitation — Digital Invitation Service",
     href: "https://inv.piary.jp/",
     context: "A service for creating online invitations, managing guest check-in, and handling payments.",
     role: "Development Team Member (frontend focus)",
     period: "Jun 2026 — Present",
     team: "Team of 2",
-    scope: "Scope: design, implementation, testing, release and deployment, and maintenance",
-    summary: "I worked on migrating existing PHP-based screens to React, including UI updates and bug fixes for guest check-in. I also resolved deployment issues and fixed inconsistencies between the develop, staging, and main branches, restoring a working development and release flow.",
+    summary: "Helped migrate PHP-based screens to React, improved guest check-in, and restored the development and release workflow.",
     items: [
-      "Migrated existing PHP-based screens to React.",
-      "Updated the UI and fixed bugs on the guest check-in screens (manual and QR code).",
+      "Updated the UI and fixed bugs in manual and QR-code guest check-in.",
       "Verified the existing payment and real-time communication features.",
-      "Investigated and fixed deployment issues, and restored consistency across Git branches.",
+      "Resolved deployment issues and fixed inconsistencies between Git branches.",
       "Handled deployments with Coolify, following the standard release procedure.",
     ],
     tags: ["React", "TypeScript", "Tailwind CSS", "Inertia.js", "Laravel", "Coolify"],
+  },
+  {
+    title: "Rakuraku Enkai — Internal Management System",
+    context: "An internal system for managing business operations.",
+    role: "Developer responsible for the management system",
+    period: "Nov 2026 — Present",
+    summary: "Recently assigned to take ownership of the existing management system.",
+    detailsLabel: "Current responsibilities",
+    items: [
+      "Reviewing the existing codebase and learning the business workflows it supports.",
+      "Coordinating requirements with the relevant stakeholders.",
+    ],
+    tags: ["React", "TypeScript", "PHP", "LocalStack"],
   },
 ];
 
@@ -101,10 +108,10 @@ export default function Experience({ locale }: LocalizedProps) {
   const t = getTranslator(locale);
   return (
     <section id="experience" className="section py-8 px-0 compact:py-[1.375rem]">
-      <div className="section-heading flex items-center gap-[0.8125rem] mb-[1.375rem]">
+      <div className="section-heading flex flex-wrap items-baseline gap-x-[0.8125rem] gap-y-1 mb-[1.375rem]">
         <span className="number text-[0.625rem] text-[color:#8995a3]">02</span>
-        <h2 className="font-[550] text-[1.375rem] tracking-[-0.0375rem] m-0 compact:text-[1.25rem]">{t("Experience")}</h2>
-        <span className="section-aside ml-auto text-[0.6875rem] text-[color:var(--muted)] compact:hidden">{t("Learning through building.")}</span>
+        <h2 className="font-[550] text-[1.375rem] tracking-[-0.0375rem] m-0 compact:text-[1.25rem]">{t("Professional Experience")}</h2>
+        <p className="section-aside m-0 ml-auto text-[0.6875rem] text-[color:var(--muted)] compact:ml-0 compact:basis-full">{t("Building, improving, and delivering production software.")}</p>
       </div>
       <div className="experience-list grid gap-[0.875rem]">
         <article className="experience-card glass rounded-[1rem] px-[1.6875rem] py-6 compact:p-5 phone:px-3 phone:py-4">
@@ -121,7 +128,7 @@ export default function Experience({ locale }: LocalizedProps) {
             </div>
             <span className="date ml-auto text-[0.6875rem] text-[color:var(--muted)] whitespace-nowrap compact:ml-[3.1875rem] compact:basis-full">{t("Apr 2024 — Present")}</span>
           </div>
-          <p className="body-copy text-[0.8125rem] text-[color:var(--muted)] leading-[1.85] m-0 compact:text-[0.75rem]">{t("PIARY runs wedding-related e-commerce and web services. In the System Department, I work across frontend and backend on multiple web services, from designing and implementing new features to testing, releases, and ongoing maintenance. On some projects, I lead development as the primary developer.")}</p>
+          <p className="body-copy text-[0.8125rem] text-[color:var(--muted)] leading-[1.85] m-0 compact:text-[0.75rem]">{t("At PIARY, a wedding e-commerce and web services company, I develop and maintain production applications across frontend and backend in the System Department. I work with stakeholders to clarify requirements and carry changes through design, implementation, testing, deployment, and ongoing maintenance.")}</p>
           <div className="tags flex flex-wrap gap-[0.4375rem] mt-[0.9375rem]">
             {["Next.js", "React", "TypeScript", "PHP", "Laravel"].map((tag) => <span key={tag} className={tagClass}>{tag}</span>)}
           </div>
@@ -137,16 +144,20 @@ export default function Experience({ locale }: LocalizedProps) {
                   {t(project.role)}
                   <span className="font-normal text-[color:var(--muted)]">{"\u00a0· "}<Phrases text={[t(project.period), ...(project.team ? [t(project.team)] : [])].join(" · ")} /></span>
                 </p>
-                <p className="project-scope text-[0.625rem] text-[color:var(--muted)] leading-[1.7] mt-0 mb-2 mx-0"><Phrases text={t(project.scope)} /></p>
-                <p className="body-copy text-[0.75rem] text-[color:var(--muted)] leading-[1.85] m-0">{t(project.summary)}</p>
+                <p className="body-copy text-[0.8125rem] font-medium leading-[1.7] mx-0 mt-3 mb-0 compact:text-[0.75rem]">{t(project.summary)}</p>
+                {project.featureLink && (
+                  <p className="mx-0 mt-2 mb-0 text-[0.6875rem] text-[color:var(--accent)]">
+                    <WebsiteLink href={project.featureLink.href}>{t(project.featureLink.label)}</WebsiteLink>
+                  </p>
+                )}
                 <div className="tags flex flex-wrap gap-[0.4375rem] mt-3">
                   {project.tags.map((tag) => <span key={tag} className={tagClass}>{tag}</span>)}
                 </div>
                 <details className="mt-[0.9375rem] [border-top:0.0625rem_solid_var(--line)]">
                   <summary className="
-                    list-none flex justify-between items-center pt-[0.8125rem] pb-0 text-[0.6875rem] text-[color:#536b83]
+                    list-none flex justify-between items-center min-h-[2.2rem] pt-2 text-[0.6875rem] text-[color:#536b83]
                     cursor-pointer px-0 [&::-webkit-details-marker]:hidden
-                    ">{t("My contributions")}{" "}<span className="text-[1.0625rem] [transition:transform_.2s] [details[open]_&]:[transform:rotate(45deg)]" aria-hidden="true">+</span></summary>
+                    ">{t(project.detailsLabel ?? "My contributions")}{" "}<span className="text-[1.0625rem] [transition:transform_.2s] [details[open]_&]:[transform:rotate(45deg)]" aria-hidden="true">+</span></summary>
                   <ul className="pl-[1.125rem] mt-3 mb-0 text-[0.75rem] text-[color:var(--muted)] leading-[1.9] mx-0">
                     {project.items.map((item) => <li key={item}>{t(item)}</li>)}
                   </ul>
