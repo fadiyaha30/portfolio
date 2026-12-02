@@ -66,6 +66,15 @@ for (const locale of ['en', 'ja']) {
     assert.match(thesis, /YOLOv5l.*width:78\.1%.*78\.1%/);
     assert.match(thesis, /href="https:\/\/etd.repository.ugm.ac.id\/penelitian\/detail\/233753"/);
     const hero = html.slice(html.indexOf('<section class="hero '), html.indexOf('<section id="achievements"'));
+    assert.match(hero, locale === 'ja' ? /2024年から本番環境で稼働するアプリケーション/ : /production applications since 2024/);
+    assert.match(hero, /datetime="2024-04"/i);
+    const achievements = html.slice(html.indexOf('<section id="achievements"'), html.indexOf('<section id="about"'));
+    const experience = html.slice(html.indexOf('<section id="experience"'), html.indexOf('<section id="education"'));
+    const evaluationName = locale === 'ja' ? '360度評価SaaS' : '360° Employee Evaluation SaaS';
+    assert.ok(achievements.includes(evaluationName) && experience.includes(evaluationName));
+    assert.ok(achievements.includes('href="#experience-360-evaluation"'));
+    assert.doesNotMatch(achievements, /Employee Evaluation Platform|proxy sign-in/);
+    assert.match(experience, /Stripe.*Laravel Reverb/);
     const navigation = html.slice(html.indexOf('<nav id="main-navigation"'), html.indexOf('</nav>'));
     const contact = html.slice(html.indexOf('<section id="contact"'), html.indexOf('</main>'));
     const [experienceLabel, resumeLabel, availability, requestSubject] = locale === 'ja'
@@ -108,7 +117,7 @@ for (const locale of ['en', 'ja']) {
       for (const text of ['フルスタックエンジニア', 'キャリアの歩み', '2022年5月〜7月', '妊娠中の体重管理', '二人で学ぶ日本語', 'プライベートな旅行日記', '開発中', 'スキルのカテゴリで絞り込み']) {
         assert.ok(html.includes(text), `Missing Japanese content: ${text}`);
       }
-      for (const text of ['View my experience', 'View résumé options', 'My contributions', 'In development', 'Learning through building.']) {
+      for (const text of ['View my experience', 'View résumé options', 'My contributions', 'In development']) {
         assert.ok(!html.includes(text), `Untranslated content: ${text}`);
       }
     } else {
@@ -125,7 +134,7 @@ test('language metadata has distinct canonical URLs and reciprocal language alte
     const metadata = getMetadata(locale);
     assert.equal(metadata.alternates.canonical, locale === 'ja' ? '/ja' : '/');
     assert.deepEqual(metadata.alternates.languages, { en: '/', ja: '/ja', 'x-default': '/' });
-    assert.ok(metadata.title.includes(locale === 'ja' ? 'フルスタックエンジニア' : 'Full Stack Developer'));
+    assert.ok(metadata.title.includes(locale === 'ja' ? 'ソフトウェアエンジニア' : 'Software Engineer'));
   }
 });
 
