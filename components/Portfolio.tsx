@@ -1,5 +1,6 @@
 import Header from "./Header";
 import Hero from "./Hero";
+import Achievements from "./Achievements";
 import About from "./About";
 import Experience from "./Experience";
 import Education from "./Education";
@@ -17,6 +18,7 @@ export default function Portfolio({ locale }: LocalizedProps) {
       <Header locale={locale} />
       <main className="max-w-225 m-auto inset:mx-[8%] phone:mx-4" id="main">
         <Hero locale={locale} />
+        <Achievements locale={locale} />
         <About locale={locale} />
         <Experience locale={locale} />
         <Education locale={locale} />

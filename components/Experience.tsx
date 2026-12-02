@@ -4,6 +4,7 @@ import { getTranslator, type LocalizedProps, type Message } from "../lib/i18n";
 
 type CompanyProject = {
   title: Message;
+  id?: string;
   href?: string;
   context: Message;
   role: Message;
@@ -19,6 +20,7 @@ type CompanyProject = {
 const piaryProjects: CompanyProject[] = [
   {
     title: "Aeta — Pregnancy & Healthcare Information",
+    id: "experience-aeta",
     href: "https://www.aeta-baby.jp/",
     context: "A service providing pregnancy, childbirth, and medical facility information.",
     role: "Primary Developer",
@@ -37,6 +39,7 @@ const piaryProjects: CompanyProject[] = [
   },
   {
     title: "PIARY FAQ — Help Site",
+    id: "experience-piary-faq",
     href: "https://help.piary.jp/",
     context: "A FAQ help site with an admin panel for managing its content.",
     role: "Sole Developer",
@@ -55,6 +58,7 @@ const piaryProjects: CompanyProject[] = [
   },
   {
     title: "360° Employee Evaluation SaaS",
+    id: "experience-360-evaluation",
     context: "A multi-tenant SaaS for self, peer, and manager evaluations, with results that HR can compare over time.",
     role: "Primary Developer",
     period: "Dec 2025 — Present",
@@ -124,7 +128,7 @@ export default function Experience({ locale }: LocalizedProps) {
           <div className="company-projects mt-[1.4375rem] pt-5 [border-top:0.0625rem_solid_var(--line)]">
             <span className="small-label text-[0.625rem] font-semibold tracking-[0.10625rem] text-[color:var(--accent)]">{t("PROJECT CONTRIBUTIONS")}</span>
             {piaryProjects.map((project, index) => (
-              <article key={project.title} className={`nested-project ${index === 0 ? "mt-[0.9375rem]" : "mt-[0.875rem]"} bg-[rgba(239,243,249,.45)] [border:0.0625rem_solid_rgba(107,129,154,.1)] rounded-[0.75rem] p-5 compact:p-4 phone:p-3 phone:-mx-1`}>
+              <article key={project.title} id={project.id} className={`nested-project ${index === 0 ? "mt-[0.9375rem]" : "mt-[0.875rem]"} bg-[rgba(239,243,249,.45)] [border:0.0625rem_solid_rgba(107,129,154,.1)] rounded-[0.75rem] p-5 compact:p-4 phone:p-3 phone:-mx-1`}>
                 <h4 className="text-[0.9375rem] leading-[1.5] font-semibold mt-0 mb-2 tracking-[-0.0125rem] mx-0 compact:text-[0.875rem]">
                   {project.href ? <WebsiteLink href={project.href}>{t(project.title)}</WebsiteLink> : t(project.title)}
                 </h4>
