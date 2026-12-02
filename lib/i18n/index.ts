@@ -11,7 +11,7 @@ export function getTranslator(locale: Locale) {
 export function formatSkillCount(locale: Locale, count: number): string {
   return locale === "ja"
     ? `${count}件のスキルカテゴリを表示しています。`
-    : `${count} skill categories shown.`;
+    : `${count} skill ${count === 1 ? "category" : "categories"} shown.`;
 }
 
 export function localePath(locale: Locale): string {
