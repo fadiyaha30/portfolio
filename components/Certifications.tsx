@@ -9,6 +9,7 @@ const credentials: Credential[] = [
 ];
 
 const spokenLanguages: { language: Message; level: Message }[] = [
+  { language: "Indonesian", level: "Native" },
   { language: "English", level: "CEFR C1 (EF SET)" },
   { language: "Japanese", level: "Everyday and workplace communication · Studying for JLPT N3" },
 ];
