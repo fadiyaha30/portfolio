@@ -54,6 +54,17 @@ for (const locale of ['en', 'ja']) {
       ? ['現在の開発の土台', 'AIを活用した開発', '検証する']
       : ['My current engineering foundation.', 'AI-Assisted Engineering', 'Validate'];
     for (const heading of localizedHeadings) assert.ok(skills.includes(heading));
+    const education = html.slice(html.indexOf('<section id="education"'), html.indexOf('<section id="certifications"'));
+    const credentials = html.slice(html.indexOf('<section id="certifications"'), html.indexOf('<section id="work"'));
+    assert.match(education, /href="#thesis"/);
+    assert.match(education, locale === 'ja' ? /理学士（電子工学・計測）.*2019年7月〜2024年2月/ : /Bachelor of Science.*July 2019 – February 2024/);
+    assert.match(credentials, locale === 'ja' ? /インドネシア語.*母語/ : /Indonesian.*Native/);
+    assert.match(credentials, locale === 'ja' ? /JLPT N3に向けて学習中/ : /Studying for JLPT N3/);
+    const thesis = html.slice(html.indexOf('id="thesis"'), html.indexOf('<section id="skills"'));
+    assert.match(thesis, /Simulasi Deteksi Mobil menggunakan Algoritma YOLO/);
+    assert.match(thesis, /YOLOv5s.*width:76\.5%.*76\.5%/);
+    assert.match(thesis, /YOLOv5l.*width:78\.1%.*78\.1%/);
+    assert.match(thesis, /href="https:\/\/etd.repository.ugm.ac.id\/penelitian\/detail\/233753"/);
     assert.match(html, /Fadiyah/);
     assert.match(html, /Adiningsih/);
     assert.match(html, /mailto:fayadin.work@gmail.com/);

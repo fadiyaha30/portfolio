@@ -17,11 +17,14 @@ export default function Education({ locale }: LocalizedProps) {
         </div>
         <div className="min-w-0">
           <h3 className="font-semibold text-[1rem] tracking-[-0.015625rem] m-0 compact:text-[0.875rem]">{t("Universitas Gadjah Mada")}</h3>
-          <p className="degree text-[0.8125rem] text-[color:#5c7187] mx-0 my-1">{t("Electronics and Instrumentation")}</p>
-          <p className="education-location text-[0.6875rem] text-[color:var(--muted)] m-0">{t("Indonesia · Graduated February 2024")}</p>
-          <a className="thesis-link inline-block text-[0.6875rem] text-[color:#536b83] mt-[0.8125rem] hover:underline" href="#thesis">{t("Thesis: Car Detection Simulation Using YOLO ↓")}</a>
+          <p className="degree text-[0.8125rem] text-[color:#5c7187] mx-0 my-1">{t("Bachelor of Science — Electronics and Instrumentation")}</p>
+          <p className="education-location text-[0.6875rem] text-[color:var(--muted)] m-0">{t("Yogyakarta, Indonesia")}</p>
+          <p className="mt-2 mb-0 text-[0.75rem] leading-[1.8] text-[color:var(--muted)]">
+            {t("Studying electronics, instrumentation, and programming taught me to connect software with physical systems. That background still shapes how I approach software engineering.")}
+          </p>
+          <a className="thesis-link inline-block text-[0.6875rem] text-[color:#536b83] mt-[0.8125rem] hover:underline" href="#thesis">{t("Explore my undergraduate thesis ↓")}</a>
         </div>
-        <span className="date ml-auto text-[0.6875rem] text-[color:var(--muted)] whitespace-nowrap compact:col-start-2 compact:ml-0 compact:whitespace-normal">{t("Jul 2019 — Feb 2024")}</span>
+        <span className="date ml-auto self-start text-[0.6875rem] text-[color:var(--muted)] whitespace-nowrap compact:col-start-2 compact:ml-0 compact:whitespace-normal">{t("July 2019 – February 2024")}</span>
       </article>
     </section>
   );
