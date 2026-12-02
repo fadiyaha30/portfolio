@@ -14,7 +14,7 @@
     font-size: 125%;
     color-scheme: light;
     --text: #25303b;
-    --muted: #65717f;
+    --muted: #596675;
     --accent: #536d86;
     --line: rgba(87, 105, 131, 0.13);
   }
@@ -47,10 +47,10 @@
   a, button, summary { -webkit-tap-highlight-color: transparent; }
   :focus-visible { outline: 0.125rem solid var(--accent); outline-offset: 0.3125rem; }
 
-  /* Japanese: break between phrases where supported (Chrome, Edge), and keep
-     headings from splitting mid-word in every browser. */
+  /* Use phrase-aware Japanese wrapping where supported; retain normal line
+     breaking elsewhere and allow long terms to wrap in narrow headings. */
   html:lang(ja) body { word-break: auto-phrase; }
-  html:lang(ja) :is(h1, h2, h3, h4, summary) { word-break: keep-all; overflow-wrap: anywhere; }
+  html:lang(ja) :is(h1, h2, h3, h4, h5, summary) { overflow-wrap: anywhere; }
 
   @media (max-width: 54.6875em) {
     html { scroll-padding-top: 5rem; }
@@ -58,7 +58,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    * { transition: none !important; }
+    *, *::before, *::after { transition: none !important; }
   }
 }
 
@@ -70,6 +70,10 @@
     box-shadow:
       0 0.3125rem 1.5625rem rgba(42, 62, 85, 0.035),
       inset 0 0 0 0.0625rem rgba(101, 122, 148, 0.03);
+  }
+
+  header.glass {
+    background: rgba(250, 252, 255, 0.88);
     backdrop-filter: blur(1.125rem);
     -webkit-backdrop-filter: blur(1.125rem);
   }

@@ -9,13 +9,13 @@ const { renderToStaticMarkup } = require('react-dom/server');
 
 // Compile the actual shared components so both languages are tested before a build.
 const cache = new Map();
-function loadTypeScript(file) {
+function loadTypeScript(file, environment) {
   file = resolve(__dirname, '..', file);
   if (!existsSync(file) || statSync(file).isDirectory()) {
     file = ['.ts', '.tsx', '/index.ts'].map(ext => file + ext).find(existsSync);
   }
   if (!file) throw new Error('Module not found');
-  if (cache.has(file)) return cache.get(file).exports;
+  if (!environment && cache.has(file)) return cache.get(file).exports;
   const output = ts.transpileModule(readFileSync(file, 'utf8'), {
     compilerOptions: {
       target: ts.ScriptTarget.ES2017,
@@ -25,12 +25,13 @@ function loadTypeScript(file) {
     },
   }).outputText;
   const module = { exports: {} };
-  cache.set(file, module);
+  if (!environment) cache.set(file, module);
   const nodeRequire = createRequire(file);
   const requireSource = specifier => specifier.startsWith('.')
     ? loadTypeScript(resolve(dirname(file), specifier))
-    : nodeRequire(specifier);
-  new Function('require', 'module', 'exports', output)(requireSource, module, module.exports);
+    : specifier === 'react' && environment ? environment.react : nodeRequire(specifier);
+  new Function('require', 'module', 'exports', 'window', 'document', output)(
+    requireSource, module, module.exports, environment?.window, environment?.document);
   return module.exports;
 }
 
@@ -43,7 +44,7 @@ for (const locale of ['en', 'ja']) {
     const html = renderToStaticMarkup(React.createElement(Document, { locale },
       React.createElement(Portfolio, { locale })));
     assert.ok(html.includes(`<html lang="${locale}">`));
-    const skills = html.slice(html.indexOf('<section id="skills"'), html.indexOf('</main>'));
+    const skills = html.slice(html.indexOf('<section id="skills"'), html.indexOf('<section id="about"'));
     assert.match(skills, /id="skills-grid"/);
     assert.equal([...skills.matchAll(/class="skill-card /g)].length, 7);
     assert.equal([...skills.matchAll(/aria-controls="skills-grid"/g)].length, 8);
@@ -55,12 +56,12 @@ for (const locale of ['en', 'ja']) {
       : ['My current engineering foundation.', 'AI-Assisted Engineering', 'Validate'];
     for (const heading of localizedHeadings) assert.ok(skills.includes(heading));
     const education = html.slice(html.indexOf('<section id="education"'), html.indexOf('<section id="certifications"'));
-    const credentials = html.slice(html.indexOf('<section id="certifications"'), html.indexOf('<section id="work"'));
+    const credentials = html.slice(html.indexOf('<section id="certifications"'), html.indexOf('<section id="contact"'));
     assert.match(education, /href="#thesis"/);
     assert.match(education, locale === 'ja' ? /理学士（電子工学・計測）.*2019年7月〜2024年2月/ : /Bachelor of Science.*July 2019 – February 2024/);
     assert.match(credentials, locale === 'ja' ? /インドネシア語.*母語/ : /Indonesian.*Native/);
     assert.match(credentials, locale === 'ja' ? /JLPT N3に向けて学習中/ : /Studying for JLPT N3/);
-    const thesis = html.slice(html.indexOf('id="thesis"'), html.indexOf('<section id="skills"'));
+    const thesis = html.slice(html.indexOf('id="thesis"'), html.indexOf('<section id="certifications"'));
     assert.match(thesis, /Simulasi Deteksi Mobil menggunakan Algoritma YOLO/);
     assert.match(thesis, /YOLOv5s.*width:76\.5%.*76\.5%/);
     assert.match(thesis, /YOLOv5l.*width:78\.1%.*78\.1%/);
@@ -68,8 +69,8 @@ for (const locale of ['en', 'ja']) {
     const hero = html.slice(html.indexOf('<section class="hero '), html.indexOf('<section id="achievements"'));
     assert.match(hero, locale === 'ja' ? /2024年から本番環境で稼働するアプリケーション/ : /production applications since 2024/);
     assert.match(hero, /datetime="2024-04"/i);
-    const achievements = html.slice(html.indexOf('<section id="achievements"'), html.indexOf('<section id="about"'));
-    const experience = html.slice(html.indexOf('<section id="experience"'), html.indexOf('<section id="education"'));
+    const achievements = html.slice(html.indexOf('<section id="achievements"'), html.indexOf('<section id="experience"'));
+    const experience = html.slice(html.indexOf('<section id="experience"'), html.indexOf('<section id="work"'));
     const evaluationName = locale === 'ja' ? '360度評価SaaS' : '360° Employee Evaluation SaaS';
     assert.ok(achievements.includes(evaluationName) && experience.includes(evaluationName));
     assert.ok(achievements.includes('href="#experience-360-evaluation"'));
@@ -84,8 +85,15 @@ for (const locale of ['en', 'ja']) {
     assert.ok(hero.includes(`href="#contact">${resumeLabel}`));
     assert.ok(hero.includes('href="mailto:fayadin.work@gmail.com"'));
     assert.ok(hero.includes('href="https://github.com/fadiyaha30"'));
-    assert.ok(navigation.includes('href="#contact"'));
-    assert.ok(html.indexOf('<section id="skills"') < html.indexOf('<section id="contact"'));
+    const sectionOrder = ['home', 'achievements', 'experience', 'work', 'skills', 'about', 'education', 'certifications', 'contact'];
+    assert.deepEqual([...html.matchAll(/<section\b[^>]*\bid="([^"]+)"/g)].map(match => match[1]), sectionOrder);
+    assert.deepEqual([...navigation.matchAll(/href="#([^"]+)"/g)].map(match => match[1]), sectionOrder.slice(2));
+    const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
+    for (const [, target] of html.matchAll(/href="#([^"]+)"/g)) {
+      assert.equal(ids.filter(id => id === target).length, 1, `Anchor #${target} must have one target`);
+    }
+    assert.match(hero, /srcSet="[^"]*faya-480\.webp 480w, [^"]*faya-800\.webp 800w"/i);
+    assert.match(hero, /fetchPriority="high"/i);
     assert.ok(contact.includes(availability));
     assert.ok(contact.includes('href="mailto:fayadin.work@gmail.com"'));
     assert.ok(contact.includes('href="https://github.com/fadiyaha30"'));
@@ -96,8 +104,16 @@ for (const locale of ['en', 'ja']) {
     assert.match(html, /Adiningsih/);
     assert.match(html, /mailto:fayadin.work@gmail.com/);
     assert.match(html, /https:\/\/github.com\/fadiyaha30/);
-    assert.ok(html.indexOf('Futari · ふたり') > -1);
-    assert.ok(html.indexOf('Travel Log') > html.indexOf('Futari · ふたり'));
+    const work = html.slice(html.indexOf('<section id="work"'), html.indexOf('<section id="skills"'));
+    assert.ok(work.indexOf('Futari · ふたり') > -1);
+    assert.ok(work.indexOf('Travel Log') > work.indexOf('Futari · ふたり'));
+    assert.doesNotMatch(work, /id="thesis"/);
+    assert.equal([...work.matchAll(/<details\b/g)].length, 2);
+    assert.ok(education.includes('id="thesis"'));
+    const projectStatus = locale === 'ja'
+      ? ['公開中', '開発中', '実機2台での受け入れテストは今後の課題です。']
+      : ['>Live<', 'In development', 'Two-phone acceptance testing is still pending.'];
+    for (const label of projectStatus) assert.ok(work.includes(label));
     assert.doesNotMatch(html, /JP-Dict|Cycling Pit Stops/);
     for (const url of [
       'https://futari-benkyoukai-n3.vercel.app',
@@ -135,7 +151,128 @@ test('language metadata has distinct canonical URLs and reciprocal language alte
     assert.equal(metadata.alternates.canonical, locale === 'ja' ? '/ja' : '/');
     assert.deepEqual(metadata.alternates.languages, { en: '/', ja: '/ja', 'x-default': '/' });
     assert.ok(metadata.title.includes(locale === 'ja' ? 'ソフトウェアエンジニア' : 'Software Engineer'));
+    assert.match(metadata.title, /Fadiyah Adiningsih \(Faya\)/);
+    assert.equal(metadata.openGraph.title, metadata.title);
+    assert.equal(metadata.openGraph.description, metadata.description);
+    assert.equal(metadata.openGraph.url, metadata.alternates.canonical);
+    assert.equal(metadata.openGraph.locale, locale === 'ja' ? 'ja_JP' : 'en_US');
+    assert.equal(metadata.twitter.card, 'summary_large_image');
+    for (const image of [metadata.openGraph.images[0], metadata.twitter.images[0]]) {
+      assert.ok(existsSync(resolve(__dirname, '../public' + image.url)));
+    }
   }
+});
+
+test('language switcher keeps known fragments across locales and drops unknown fragments', () => {
+  let anchor = '';
+  let effect;
+  const listeners = new Map();
+  const window = {
+    location: { hash: '#thesis' },
+    addEventListener: (type, callback) => listeners.set(type, callback),
+    removeEventListener: type => listeners.delete(type),
+  };
+  const document = { getElementById: id => ['thesis', 'experience-aeta'].includes(id) ? {} : null };
+  const react = {
+    useState: () => [anchor, value => { anchor = value; }],
+    useEffect: callback => { effect = callback; },
+  };
+  const Switcher = loadTypeScript('components/LanguageSwitcher.tsx', {window, document, react}).default;
+  const render = locale => renderToStaticMarkup(Switcher({locale}));
+  assert.match(render('en'), /href="\/ja"/);
+  const cleanup = effect();
+  assert.match(render('en'), /href="\/ja#thesis"/);
+  window.location.hash = '#experience-aeta';
+  listeners.get('hashchange')();
+  assert.match(render('ja'), /href="\/#experience-aeta"/);
+  window.location.hash = '#unknown';
+  listeners.get('hashchange')();
+  assert.match(render('en'), /href="\/ja"/);
+  cleanup();
+  assert.equal(listeners.size, 0);
+});
+
+test('header tracks anchor offsets and closes its mobile menu on Escape or navigation', () => {
+  const values = [];
+  let hook = 0;
+  let frame;
+  let focused;
+  const listeners = new Map();
+  const effects = [];
+  const tops = { home: -1000, experience: 96, work: 900 };
+  const document = {
+    documentElement: { scrollHeight: 2400 },
+    getElementById: id => ({
+      getBoundingClientRect: () => ({ top: tops[id] ?? 1000 }),
+      focus: options => { focused = { id, options }; },
+    }),
+    addEventListener: (type, callback) => listeners.set(type, callback),
+    removeEventListener: type => listeners.delete(type),
+  };
+  const window = {
+    innerHeight: 300,
+    scrollY: 2000,
+    getComputedStyle: () => ({ scrollPaddingTop: '100px' }),
+    requestAnimationFrame: callback => { frame = callback; return 1; },
+    cancelAnimationFrame() {},
+    addEventListener: document.addEventListener,
+    removeEventListener: document.removeEventListener,
+  };
+  const react = {
+    useState: initial => {
+      const index = hook++;
+      if (!(index in values)) values[index] = initial;
+      return [values[index], next => { values[index] = typeof next === 'function' ? next(values[index]) : next; }];
+    },
+    useEffect: callback => { effects.push(callback); },
+    useRef: () => ({ current: { focus: () => { focused = { id: 'menu' }; } } }),
+  };
+  const Header = loadTypeScript('components/Header.tsx', {react, window, document}).default;
+  const render = () => {
+    hook = 0;
+    effects.length = 0;
+    return Header({locale: 'en'}).props.children;
+  };
+  let children = render();
+  const unsubscribeScroll = effects[1]();
+  const menu = children => children.find(child => child.type === 'button');
+  const nav = children => children.find(child => child.type === 'nav').props.children;
+  const current = children => nav(children).find(a => a.props['aria-current'])?.props.href;
+  assert.equal(current(render()), '#experience');
+  window.scrollY = 2100;
+  listeners.get('scroll')();
+  frame();
+  children = render();
+  assert.equal(current(children), '#contact');
+
+  menu(children).props.onClick();
+  children = render();
+  assert.equal(menu(children).props['aria-expanded'], true);
+  const unsubscribeEscape = effects[0]();
+  listeners.get('keydown')({key: 'Escape'});
+  assert.deepEqual(focused, {id: 'menu'});
+  unsubscribeEscape();
+  children = render();
+  assert.equal(menu(children).props['aria-expanded'], false);
+
+  menu(children).props.onClick();
+  children = render();
+  nav(children).find(a => a.props.href === '#education').props.onClick({});
+  assert.deepEqual(focused, {id: 'education', options: {preventScroll: true}});
+  assert.equal(menu(render()).props['aria-expanded'], false);
+  unsubscribeScroll();
+  assert.equal(listeners.size, 0);
+});
+
+test('indexing routes publish both locales under the production origin', () => {
+  const sitemap = loadTypeScript('app/sitemap.ts').default();
+  const robots = loadTypeScript('app/robots.ts').default();
+  const en = 'https://faya-portfolio.vercel.app/';
+  const ja = en + 'ja';
+  assert.deepEqual(sitemap.map(entry => entry.url), [en, ja]);
+  for (const entry of sitemap) assert.deepEqual(entry.alternates.languages, {en, ja, 'x-default': en});
+  assert.deepEqual(robots.rules, { userAgent: '*', allow: '/' });
+  assert.equal(robots.sitemap, en + 'sitemap.xml');
 });
 
 test('years of experience counts completed years since April 2024', () => {

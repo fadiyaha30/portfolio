@@ -102,14 +102,14 @@ const piaryProjects: CompanyProject[] = [
   },
 ];
 
-const tagClass = "text-[0.625rem] bg-[rgba(225,233,242,.45)] rounded-[0.3125rem] text-[color:#65798e] px-[0.5625rem] py-[0.1875rem]";
+const tagClass = "text-[0.625rem] bg-[rgba(225,233,242,.45)] rounded-[0.3125rem] text-[color:#536b83] px-[0.5625rem] py-[0.1875rem]";
 
 export default function Experience({ locale }: LocalizedProps) {
   const t = getTranslator(locale);
   return (
-    <section id="experience" className="section py-8 px-0 compact:py-[1.375rem]">
+    <section id="experience" tabIndex={-1} className="section py-8 px-0 compact:py-[1.375rem]">
       <div className="section-heading flex flex-wrap items-baseline gap-x-[0.8125rem] gap-y-1 mb-[1.375rem]">
-        <span className="number text-[0.625rem] text-[color:#8995a3]">02</span>
+        <span className="number text-[0.625rem] text-[color:var(--muted)]" aria-hidden="true">01</span>
         <h2 className="font-[550] text-[1.375rem] tracking-[-0.0375rem] m-0 compact:text-[1.25rem]">{t("Professional Experience")}</h2>
         <p className="section-aside m-0 ml-auto text-[0.6875rem] text-[color:var(--muted)] compact:ml-0 compact:basis-full">{t("Building, improving, and delivering production software.")}</p>
       </div>
@@ -120,7 +120,7 @@ export default function Experience({ locale }: LocalizedProps) {
               company-icon bg-white w-[2.4375rem] h-[2.4375rem] flex items-center
               justify-center rounded-[0.6875rem] p-[0.25rem] shrink-0
               " aria-hidden="true">
-              <img src="/assets/piary-logo.svg" alt="" width="120" height="27" className="block h-full w-full object-contain" />
+              <img src="/assets/piary-logo.svg" alt="" width="120" height="27" loading="lazy" decoding="async" className="block h-full w-full object-contain" />
             </div>
             <div className="entry-title compact:flex-1">
               <h3 className="font-semibold text-[1rem] tracking-[-0.015625rem] m-0 compact:text-[0.875rem]">{t("Full Stack Developer")}</h3>
@@ -135,7 +135,7 @@ export default function Experience({ locale }: LocalizedProps) {
           <div className="company-projects mt-[1.4375rem] pt-5 [border-top:0.0625rem_solid_var(--line)]">
             <span className="small-label text-[0.625rem] font-semibold tracking-[0.10625rem] text-[color:var(--accent)]">{t("PROJECT CONTRIBUTIONS")}</span>
             {piaryProjects.map((project, index) => (
-              <article key={project.title} id={project.id} className={`nested-project ${index === 0 ? "mt-[0.9375rem]" : "mt-[0.875rem]"} bg-[rgba(239,243,249,.45)] [border:0.0625rem_solid_rgba(107,129,154,.1)] rounded-[0.75rem] p-5 compact:p-4 phone:p-3 phone:-mx-1`}>
+              <article key={project.title} id={project.id} tabIndex={project.id ? -1 : undefined} className={`nested-project ${index === 0 ? "mt-[0.9375rem]" : "mt-[0.875rem]"} bg-[rgba(239,243,249,.45)] [border:0.0625rem_solid_rgba(107,129,154,.1)] rounded-[0.75rem] p-5 compact:p-4 phone:p-3 phone:-mx-1`}>
                 <h4 className="text-[0.9375rem] leading-[1.5] font-semibold mt-0 mb-2 tracking-[-0.0125rem] mx-0 compact:text-[0.875rem]">
                   {project.href ? <WebsiteLink href={project.href}>{t(project.title)}</WebsiteLink> : t(project.title)}
                 </h4>
@@ -182,7 +182,7 @@ export default function Experience({ locale }: LocalizedProps) {
           <div className="tags flex flex-wrap gap-[0.4375rem] mt-[0.9375rem]"><span className={tagClass}>Python</span><span className={tagClass}>AWS</span></div>
           <details className="mt-[1.125rem] [border-top:0.0625rem_solid_var(--line)]">
             <summary className="
-              list-none flex justify-between items-center pt-[0.8125rem] pb-0 text-[0.6875rem] text-[color:#536b83]
+              list-none flex justify-between items-center min-h-[2.2rem] pt-2 text-[0.6875rem] text-[color:#536b83]
               cursor-pointer px-0 [&::-webkit-details-marker]:hidden
               ">{t("More about the internship")}{" "}<span className="text-[1.0625rem] [transition:transform_.2s] [details[open]_&]:[transform:rotate(45deg)]" aria-hidden="true">+</span></summary>
             <p className="body-copy text-[0.75rem] text-[color:var(--muted)] leading-[1.85] mt-3 mb-0 mx-0">{t("I assisted with investigating and testing facial recognition technology as part of research and development support.")}</p>
