@@ -7,6 +7,7 @@ import Education from "./Education";
 import Certifications from "./Certifications";
 import Projects from "./Projects";
 import Skills from "./Skills";
+import Contact from "./Contact";
 import Footer from "./Footer";
 import { getTranslator, type LocalizedProps } from "../lib/i18n";
 
@@ -25,6 +26,7 @@ export default function Portfolio({ locale }: LocalizedProps) {
         <Certifications locale={locale} />
         <Projects locale={locale} />
         <Skills locale={locale} />
+        <Contact locale={locale} />
       </main>
       <Footer locale={locale} />
     </>
