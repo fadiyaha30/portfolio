@@ -34,7 +34,7 @@ export default function Achievements({ locale }: LocalizedProps) {
   const t = getTranslator(locale);
 
   return (
-    <section id="achievements" aria-labelledby="achievements-heading" className="py-8 compact:py-[1.375rem]">
+    <section id="achievements" tabIndex={-1} aria-labelledby="achievements-heading" className="py-8 compact:py-[1.375rem]">
       <p className="mx-0 mt-0 mb-1 text-[0.625rem] font-semibold tracking-[0.10625rem] text-[color:var(--accent)]">
         {t("Selected Achievements")}
       </p>
@@ -49,7 +49,7 @@ export default function Achievements({ locale }: LocalizedProps) {
               {t(highlight)}
             </p>
             <h3 className="mx-0 mt-0 mb-2 text-[0.875rem] font-semibold leading-[1.5]">
-              <a href={`#${target}`} className="hover:underline [text-underline-offset:0.15em]">
+              <a href={`#${target}`} className="inline-flex min-h-[1.6rem] items-center gap-1 hover:underline [text-underline-offset:0.15em]">
                 {t(project)}{" "}<span aria-hidden="true" className="text-[color:var(--accent)]">↓</span>
               </a>
             </h3>

@@ -15,17 +15,17 @@ export default function Portfolio({ locale }: LocalizedProps) {
   const t = getTranslator(locale);
   return (
     <>
-      <a className="skip fixed -top-20 left-5 bg-[white] z-[10] p-3 focus:top-[0.625rem]" href="#main">{t("Skip to content")}</a>
+      <a className="skip fixed -top-20 left-5 z-[10] rounded-lg bg-white p-3 focus:top-[0.625rem]" href="#main">{t("Skip to content")}</a>
       <Header locale={locale} />
-      <main className="max-w-225 m-auto inset:mx-[8%] phone:mx-4" id="main">
+      <main className="max-w-225 m-auto inset:mx-[8%] phone:mx-4" id="main" tabIndex={-1}>
         <Hero locale={locale} />
         <Achievements locale={locale} />
-        <About locale={locale} />
         <Experience locale={locale} />
-        <Education locale={locale} />
-        <Certifications locale={locale} />
         <Projects locale={locale} />
         <Skills locale={locale} />
+        <About locale={locale} />
+        <Education locale={locale} />
+        <Certifications locale={locale} />
         <Contact locale={locale} />
       </main>
       <Footer locale={locale} />

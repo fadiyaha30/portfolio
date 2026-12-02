@@ -4,10 +4,10 @@ import { yearsOfExperience } from "../lib/career";
 export default function Hero({ locale }: LocalizedProps) {
   const t = getTranslator(locale);
   return (
-    <section className="hero pt-[clamp(0.75rem,2.5vh,1.75rem)] pb-8 px-0 compact:pb-[1.375rem]" id="home">
+    <section className="hero pt-[clamp(0.75rem,2.5vh,1.75rem)] pb-8 px-0 compact:pb-[1.375rem]" id="home" tabIndex={-1}>
       <div className="hero-layout grid grid-cols-[minmax(0,1fr)_15rem] gap-[2.8125rem] items-center compact:grid-cols-1 compact:gap-7">
         <div className="hero-content min-w-0">
-          <h1 className="hero-title font-[550] text-[clamp(2.15rem,5.5vw,3.625rem)] tracking-[-0.12rem] leading-[1.08] mt-[0.65rem] mb-[0.85rem] mx-0">Fadiyah <span className="text-[color:#7b8fa5] block">Adiningsih</span></h1>
+          <h1 className="hero-title font-[550] text-[clamp(2.15rem,5.5vw,3.625rem)] tracking-[-0.12rem] leading-[1.08] mt-[0.65rem] mb-[0.85rem] mx-0">Fadiyah <span className="text-[color:#627c96] block">Adiningsih</span></h1>
           <p className="hero-role flex flex-wrap items-center gap-[0.55rem] mt-0 mb-4 text-[0.875rem] font-medium leading-[1.6] mx-0"><span className="dot w-[0.375rem] h-[0.375rem] rounded-full bg-[#83a39b] shrink-0" aria-hidden="true" />{t("Software Engineer")}{" "}<span className="hero-location font-normal text-[color:var(--muted)]">{t("· Japan")}</span></p>
           <p className="mb-2 mt-0 text-[1.125rem] font-medium leading-[1.45] text-balance compact:text-[1rem]">
             {t("Building meaningful products through technology.")}
@@ -28,7 +28,7 @@ export default function Hero({ locale }: LocalizedProps) {
               <p className="hero-experience-since mt-[0.3rem] mb-0 text-[0.625rem] leading-[1.7] text-[color:var(--muted)] mx-0">{t("Since")}{" "}<time dateTime="2024-04">{t("April 2024")}</time></p>
             </div>
           </div>
-          <div className="hero-contact-links flex flex-wrap items-stretch gap-[0.6rem] mt-5" aria-label={t("Portfolio and contact links")}>
+          <div className="hero-contact-links flex flex-wrap items-stretch gap-[0.6rem] mt-5" role="group" aria-label={t("Portfolio and contact links")}>
             <a className="
               button hero-work-button bg-[#354b61] text-[color:white] rounded-[0.5625rem] text-[0.7rem]
               shadow-[0_0.25rem_0.625rem_#354b6112] inline-flex items-center justify-center gap-[0.65rem]
@@ -63,7 +63,7 @@ export default function Hero({ locale }: LocalizedProps) {
           profile-frame glass rounded-[1.4375rem] [transform:rotate(2deg)] p-[0.5625rem] m-0
           compact:justify-self-center compact:max-w-full compact:w-[12.1875rem] phone:w-[9.5rem] compact:row-start-1 compact:[transform:rotate(1deg)]
           ">
-          <div className="profile-crop h-70 overflow-hidden rounded-[1rem] compact:h-[13.125rem] phone:h-[10.25rem]"><img className="block w-full h-full object-cover object-[50%_48%] rounded-none [transform:scale(1.3)] origin-[50%_48%]" src="/assets/faya-blurred.png" alt={t("Faya smiling, wearing a navy hijab and glasses")} width="1019" height="1358" fetchPriority="high" /></div>
+          <div className="profile-crop h-70 overflow-hidden rounded-[1rem] compact:h-[13.125rem] phone:h-[10.25rem]"><img className="block w-full h-full object-cover object-[50%_48%] rounded-none [transform:scale(1.3)] origin-[50%_48%]" src="/assets/faya-800.webp" srcSet="/assets/faya-480.webp 480w, /assets/faya-800.webp 800w" sizes="(max-width: 30em) 166px, (max-width: 54.6875em) 220px, 276px" alt={t("Faya smiling, wearing a navy hijab and glasses")} width="1019" height="1358" fetchPriority="high" /></div>
           <figcaption className="flex justify-between items-center pt-3 pb-[0.3125rem] text-[0.75rem] font-semibold px-2">Faya <span className="text-[0.5625rem] font-normal text-[color:var(--muted)]">{t("Indonesia → Japan")}</span></figcaption>
         </figure>
       </div>
