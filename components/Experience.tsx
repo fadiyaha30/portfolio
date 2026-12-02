@@ -26,7 +26,7 @@ const piaryProjects: CompanyProject[] = [
     role: "Primary Developer",
     period: "Apr 2024 — Present",
     team: "Team of 2",
-    summary: "Planned, built, and launched a pregnancy weight calculator that ranked #1 in monthly on-site page views.",
+    summary: "Planned, built, and launched a pregnancy weight calculator that reached #1 in Aeta's monthly page-view ranking.",
     featureLink: { href: "https://www.aeta-baby.jp/weight-calculation", label: "Open the pregnancy weight calculator" },
     items: [
       "Lead frontend and backend development, working with the sales team to clarify requirements and shape new features and fixes.",
@@ -58,7 +58,7 @@ const piaryProjects: CompanyProject[] = [
     title: "PIARY FAQ — Help Site",
     id: "experience-piary-faq",
     href: "https://help.piary.jp/",
-    context: "A FAQ help site with an admin panel for managing its content.",
+    context: "A customer help site for finding answers to common questions.",
     role: "Sole Developer",
     period: "Dec 2024 — Present",
     summary: "Independently designed, built, tested, and released the production FAQ site and its content management panel.",
@@ -81,7 +81,7 @@ const piaryProjects: CompanyProject[] = [
     summary: "Helped migrate PHP-based screens to React, improved guest check-in, and restored the development and release workflow.",
     items: [
       "Updated the UI and fixed bugs in manual and QR-code guest check-in.",
-      "Verified the existing payment and real-time communication features.",
+      "Contributed to development and verification of existing Stripe payment and Laravel Reverb real-time communication features.",
       "Resolved deployment issues and fixed inconsistencies between Git branches.",
       "Handled deployments with Coolify, following the standard release procedure.",
     ],
@@ -92,7 +92,7 @@ const piaryProjects: CompanyProject[] = [
     context: "An internal system for managing business operations.",
     role: "Developer responsible for the management system",
     period: "Nov 2026 — Present",
-    summary: "Recently assigned to take ownership of the existing management system.",
+    summary: "Taking ownership of the existing management system.",
     detailsLabel: "Current responsibilities",
     items: [
       "Reviewing the existing codebase and learning the business workflows it supports.",
