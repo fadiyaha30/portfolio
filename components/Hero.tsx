@@ -8,11 +8,12 @@ export default function Hero({ locale }: LocalizedProps) {
       <div className="hero-layout grid grid-cols-[minmax(0,1fr)_15rem] gap-[2.8125rem] items-center compact:grid-cols-1 compact:gap-7">
         <div className="hero-content min-w-0">
           <h1 className="hero-title font-[550] text-[clamp(2.15rem,5.5vw,3.625rem)] tracking-[-0.12rem] leading-[1.08] mt-[0.65rem] mb-[0.85rem] mx-0">Fadiyah <span className="text-[color:#7b8fa5] block">Adiningsih</span></h1>
-          <p className="hero-role flex flex-wrap items-center gap-[0.55rem] mt-0 mb-4 text-[0.875rem] font-medium leading-[1.6] mx-0"><span className="dot w-[0.375rem] h-[0.375rem] rounded-full bg-[#83a39b] shrink-0" aria-hidden="true" />{t("Full Stack Developer")}{" "}<span className="hero-location font-normal text-[color:var(--muted)]">{t("· Japan")}</span></p>
+          <p className="hero-role flex flex-wrap items-center gap-[0.55rem] mt-0 mb-4 text-[0.875rem] font-medium leading-[1.6] mx-0"><span className="dot w-[0.375rem] h-[0.375rem] rounded-full bg-[#83a39b] shrink-0" aria-hidden="true" />{t("Software Engineer")}{" "}<span className="hero-location font-normal text-[color:var(--muted)]">{t("· Japan")}</span></p>
+          <p className="mb-2 mt-0 text-[1.125rem] font-medium leading-[1.45] text-balance compact:text-[1rem]">
+            {t("Building meaningful products through technology.")}
+          </p>
           <p className="hero-copy text-[color:var(--muted)] text-[0.875rem] leading-[1.9] m-0 compact:text-[0.75rem]">
-            {t("Hi, I'm Fadiyah Adiningsih, but most people call me Faya. I develop and maintain web applications across frontend and backend—from improving existing services to building new features and systems.")}
-            <br />
-            {t("Originally from Indonesia, I'm currently working as a Full Stack Developer in Japan.")}
+            {t("I'm a software engineer with over two years of professional experience developing and maintaining production applications. My current expertise spans full-stack development with React, Next.js, and TypeScript, with a curiosity for AI and emerging technologies.")}
           </p>
           <div className="
             hero-experience glass flex items-center gap-4 w-fit max-w-full mt-5 rounded-[1rem] px-[1.15rem]
@@ -23,7 +24,7 @@ export default function Hero({ locale }: LocalizedProps) {
               <span className="text-[0.625rem] leading-[1.4] tracking-[0.04rem]">{t("years")}</span>
             </p>
             <div className="hero-experience-copy min-w-0">
-              <p className="hero-experience-title text-[0.75rem] font-semibold leading-[1.5] text-[color:var(--text)] m-0">{t("Full-stack development")}</p>
+              <p className="hero-experience-title text-[0.75rem] font-semibold leading-[1.5] text-[color:var(--text)] m-0">{t("Professional experience")}</p>
               <p className="hero-experience-since mt-[0.3rem] mb-0 text-[0.625rem] leading-[1.7] text-[color:var(--muted)] mx-0">{t("Since")}{" "}<time dateTime="2024-04">{t("April 2024")}</time></p>
             </div>
           </div>
@@ -64,7 +65,6 @@ export default function Hero({ locale }: LocalizedProps) {
           <figcaption className="flex justify-between items-center pt-3 pb-[0.3125rem] text-[0.75rem] font-semibold px-2">Faya <span className="text-[0.5625rem] font-normal text-[color:var(--muted)]">{t("Indonesia → Japan")}</span></figcaption>
         </figure>
       </div>
-      {/* <div className="hero-note"><span>Full Stack Developer</span><span>Indonesia → Japan</span></div> */}
     </section>
   );
 }
