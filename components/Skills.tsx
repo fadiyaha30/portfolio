@@ -17,7 +17,7 @@ const skills = [
   },
   {
     category: "Backend & data",
-    technologies: "Laravel · Next.js API Routes · NextAuth.js · GraphQL · Supabase (Realtime) · Prisma · Strapi · MySQL · PostgreSQL · SQLite · Laravel Sanctum",
+    technologies: "Laravel · Next.js API Routes · NextAuth.js · GraphQL · Supabase (Realtime) · Prisma · Strapi · MySQL · PostgreSQL · SQLite · Laravel Sanctum · Laravel Reverb",
   },
   {
     category: "Infrastructure & delivery",
@@ -30,7 +30,7 @@ const skills = [
   },
   {
     category: "Analytics & integrations",
-    technologies: "GA4 · Looker Studio · SEO",
+    technologies: "GA4 · Looker Studio · SEO · Stripe",
   },
   {
     category: "Academic engineering",

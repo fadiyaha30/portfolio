@@ -6,14 +6,14 @@ const achievements = [
     highlight: "#1",
     project: "Aeta",
     target: "experience-aeta",
-    description: "Developed a pregnancy weight calculator that ranked first in monthly page views on Aeta.",
+    description: "Developed a pregnancy weight calculator that reached #1 in Aeta's monthly page-view ranking.",
   },
   {
     category: "Technical Complexity",
     highlight: "SaaS",
-    project: "360° Employee Evaluation Platform",
+    project: "360° Employee Evaluation SaaS",
     target: "experience-360-evaluation",
-    description: "Built operator tools for a multi-tenant evaluation platform, covering organization management, administrator invitations, role-based access, and proxy sign-in with temporary sessions.",
+    description: "Built the Operator Admin area for a multi-tenant SaaS, covering organization management, administrator invitations, role-based access, and proxy login using temporary sessions.",
   },
   {
     category: "Engineering Ownership",
