@@ -33,7 +33,7 @@ export default function Hero({ locale }: LocalizedProps) {
               button hero-work-button bg-[#354b61] text-[color:white] rounded-[0.5625rem] text-[0.7rem]
               shadow-[0_0.25rem_0.625rem_#354b6112] inline-flex items-center justify-center gap-[0.65rem]
               min-h-[2.4rem] leading-[1.5] px-[0.9rem] py-[0.55rem] hover:bg-[#48647d] phone:basis-full
-              " href="#work">{t("View my work")}{" "}<span className="ml-0" aria-hidden="true">↗</span></a>
+              " href="#experience">{t("View my experience")}{" "}<span aria-hidden="true">↓</span></a>
             <a className="
               hero-contact-button inline-flex items-center justify-center gap-2 min-h-[2.2rem]
               [border:0.0625rem_solid_var(--line)] rounded-[0.5625rem] bg-[rgba(255,255,255,0.45)]
@@ -55,7 +55,9 @@ export default function Hero({ locale }: LocalizedProps) {
               " href="mailto:fayadin.work@gmail.com">
               <svg className="w-[0.9rem] h-[0.9rem] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>{t("Email me")}</a>
           </div>
-          {/* <a className="text-link hero-about-link" href="#about">More about me <span aria-hidden="true">↓</span></a> */}
+          <a className="inline-flex min-h-[2.2rem] items-center gap-2 text-[0.6875rem] text-[color:var(--accent)] underline-offset-4 hover:underline focus-visible:underline" href="#contact">
+            {t("View résumé options")}{" "}<span aria-hidden="true">↓</span>
+          </a>
         </div>
         <figure className="
           profile-frame glass rounded-[1.4375rem] [transform:rotate(2deg)] p-[0.5625rem] m-0
