@@ -65,6 +65,24 @@ for (const locale of ['en', 'ja']) {
     assert.match(thesis, /YOLOv5s.*width:76\.5%.*76\.5%/);
     assert.match(thesis, /YOLOv5l.*width:78\.1%.*78\.1%/);
     assert.match(thesis, /href="https:\/\/etd.repository.ugm.ac.id\/penelitian\/detail\/233753"/);
+    const hero = html.slice(html.indexOf('<section class="hero '), html.indexOf('<section id="achievements"'));
+    const navigation = html.slice(html.indexOf('<nav id="main-navigation"'), html.indexOf('</nav>'));
+    const contact = html.slice(html.indexOf('<section id="contact"'), html.indexOf('</main>'));
+    const [experienceLabel, resumeLabel, availability, requestSubject] = locale === 'ja'
+      ? ['職務経歴を見る', '応募書類のご案内', 'ご希望に応じて、英語・日本語の応募書類をお送りします。', '応募書類の送付依頼']
+      : ['View my experience', 'View résumé options', 'Available in English and Japanese upon request.', 'Résumé request'];
+    assert.ok(hero.includes(`href="#experience">${experienceLabel}`));
+    assert.ok(hero.includes(`href="#contact">${resumeLabel}`));
+    assert.ok(hero.includes('href="mailto:fayadin.work@gmail.com"'));
+    assert.ok(hero.includes('href="https://github.com/fadiyaha30"'));
+    assert.ok(navigation.includes('href="#contact"'));
+    assert.ok(html.indexOf('<section id="skills"') < html.indexOf('<section id="contact"'));
+    assert.ok(contact.includes(availability));
+    assert.ok(contact.includes('href="mailto:fayadin.work@gmail.com"'));
+    assert.ok(contact.includes('href="https://github.com/fadiyaha30"'));
+    assert.ok(contact.includes('href="https://www.wantedly.com/id/faya"'));
+    assert.ok(contact.includes(`href="mailto:fayadin.work@gmail.com?subject=${encodeURIComponent(requestSubject)}"`));
+    assert.doesNotMatch(contact, /\bdownload=|href="[^"]+\.pdf/);
     assert.match(html, /Fadiyah/);
     assert.match(html, /Adiningsih/);
     assert.match(html, /mailto:fayadin.work@gmail.com/);
@@ -80,7 +98,7 @@ for (const locale of ['en', 'ja']) {
     ]) {
       assert.ok(html.includes(`href="${url}"`));
     }
-    for (const id of ['about', 'experience', 'education', 'certifications', 'work', 'skills']) {
+    for (const id of ['about', 'experience', 'education', 'certifications', 'work', 'skills', 'contact']) {
       assert.ok(html.includes(`id="${id}"`));
     }
     assert.match(html, /href="\/" lang="en" hrefLang="en"/);
@@ -90,12 +108,12 @@ for (const locale of ['en', 'ja']) {
       for (const text of ['フルスタックエンジニア', 'キャリアの歩み', '2022年5月〜7月', '妊娠中の体重管理', '二人で学ぶ日本語', 'プライベートな旅行日記', '開発中', 'スキルのカテゴリで絞り込み']) {
         assert.ok(html.includes(text), `Missing Japanese content: ${text}`);
       }
-      for (const text of ['View my work', 'My contributions', 'In development', 'Learning through building.']) {
+      for (const text of ['View my experience', 'View résumé options', 'My contributions', 'In development', 'Learning through building.']) {
         assert.ok(!html.includes(text), `Untranslated content: ${text}`);
       }
     } else {
       assert.ok(html.includes('Full Stack Developer'));
-      assert.ok(html.includes('View my work'));
+      assert.ok(html.includes('View my experience'));
       assert.ok(html.includes('May — Jul 2022 · Internship'));
       assert.ok(html.includes('In development'));
     }
