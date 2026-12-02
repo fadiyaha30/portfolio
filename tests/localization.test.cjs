@@ -43,6 +43,17 @@ for (const locale of ['en', 'ja']) {
     const html = renderToStaticMarkup(React.createElement(Document, { locale },
       React.createElement(Portfolio, { locale })));
     assert.ok(html.includes(`<html lang="${locale}">`));
+    const skills = html.slice(html.indexOf('<section id="skills"'), html.indexOf('</main>'));
+    assert.match(skills, /id="skills-grid"/);
+    assert.equal([...skills.matchAll(/class="skill-card /g)].length, 7);
+    assert.equal([...skills.matchAll(/aria-controls="skills-grid"/g)].length, 8);
+    assert.equal([...skills.matchAll(/aria-pressed="true"/g)].length, 1);
+    assert.match(skills, /id="filter-status"[^>]*role="status"/);
+    assert.match(skills, /id="ai-engineering-heading"/);
+    const localizedHeadings = locale === 'ja'
+      ? ['現在の開発の土台', 'AIを活用した開発', '検証する']
+      : ['My current engineering foundation.', 'AI-Assisted Engineering', 'Validate'];
+    for (const heading of localizedHeadings) assert.ok(skills.includes(heading));
     assert.match(html, /Fadiyah/);
     assert.match(html, /Adiningsih/);
     assert.match(html, /mailto:fayadin.work@gmail.com/);
