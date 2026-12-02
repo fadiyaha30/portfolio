@@ -13,7 +13,7 @@ export default function Hero({ locale }: LocalizedProps) {
             {t("Building meaningful products through technology.")}
           </p>
           <p className="hero-copy text-[color:var(--muted)] text-[0.875rem] leading-[1.9] m-0 compact:text-[0.75rem]">
-            {t("I'm a software engineer with over two years of professional experience developing and maintaining production applications. My current expertise spans full-stack development with React, Next.js, and TypeScript, with a curiosity for AI and emerging technologies.")}
+            {t("I'm a software engineer based in Japan, building and maintaining production applications since 2024. My current expertise spans full-stack development with React, Next.js, and TypeScript, and I actively leverage AI to explore new technologies and expand what I can build.")}
           </p>
           <div className="
             hero-experience glass flex items-center gap-4 w-fit max-w-full mt-5 rounded-[1rem] px-[1.15rem]
