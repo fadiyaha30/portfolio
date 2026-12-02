@@ -1,4 +1,53 @@
-import { getTranslator, type LocalizedProps } from "../lib/i18n";
+import WebsiteLink from "./WebsiteLink";
+import { getTranslator, type LocalizedProps, type Message } from "../lib/i18n";
+
+type PersonalProject = {
+  title: string;
+  subtitle: Message;
+  description: Message;
+  highlight: Message;
+  details: readonly Message[];
+  tags: readonly string[];
+  liveUrl: string;
+  githubUrl: string;
+  githubLabel: Message;
+  featured?: boolean;
+  previewNote?: Message;
+};
+
+const personalProjects: readonly PersonalProject[] = [
+  {
+    title: "Futari · ふたり",
+    featured: true,
+    subtitle: "Collaborative Japanese Language Learning",
+    description: "A collaborative JLPT N3 study app built to make studying together more interactive. A Japanese speaker leads the session while a learner practices on a separate device through three games covering vocabulary, kanji, grammar, and listening.",
+    highlight: "Supabase Realtime keeps both devices in sync in a private PIN-based room. The teacher leads each round, and the learner receives only the prompts and choices needed at that stage.",
+    details: [
+      "Session state and study content are saved in Supabase. The room can recover after a reload or reconnect, and outdated or duplicate actions are rejected.",
+      "Database policies restrict room access. The app sends a learner-specific view that withholds unrevealed answers and teacher examples.",
+      "GitHub Actions runs Vitest, application checks, and database tests. Study content is validated before import. Two-phone acceptance testing is still pending.",
+    ],
+    tags: ["Next.js", "React", "TypeScript", "Supabase", "Tailwind CSS", "Vitest"],
+    liveUrl: "https://futari-benkyoukai-n3.vercel.app",
+    githubUrl: "https://github.com/fadiyaha30/futari",
+    githubLabel: "Futari on GitHub",
+  },
+  {
+    title: "Travel Log",
+    subtitle: "Private Travel Diary",
+    description: "I’m building a private travel diary to keep daily notes, photos, and food memories together, with the option to share selected trips. It’s also a way to deepen my backend experience with a separate Laravel API.",
+    highlight: "The monorepo pairs a Next.js frontend with a Laravel API and PostgreSQL. Next.js proxies API requests under the same origin so Sanctum can use session cookies.",
+    details: [
+      "Registration, email verification, and an account-gated trips page are implemented in the repository. Diary entries, photos, food logs, offline drafts, maps, and sharing are planned.",
+      "The documented deployment uses Vercel for the frontend, a Dockerized API on Render, and PostgreSQL on Neon. GitHub Actions runs Pest API tests against PostgreSQL and checks the Docker build.",
+    ],
+    tags: ["Next.js", "TypeScript", "Laravel", "Sanctum", "PostgreSQL", "Docker", "Pest"],
+    liveUrl: "https://travel-log-lake-omega.vercel.app",
+    githubUrl: "https://github.com/fadiyaha30/travel-log",
+    githubLabel: "Travel Log on GitHub",
+    previewNote: "The preview API may take longer on the first request after inactivity.",
+  },
+];
 
 export default function Projects({ locale }: LocalizedProps) {
   const t = getTranslator(locale);
@@ -9,92 +58,37 @@ export default function Projects({ locale }: LocalizedProps) {
         <h2 className="font-[550] text-[1.375rem] tracking-[-0.0375rem] m-0 compact:text-[1.25rem]">{t("Projects")}</h2>
       </div>
       <h3 className="project-group-heading font-[550] text-[0.9375rem] tracking-[-0.015625rem] mt-0 mb-4 text-[color:#65778b] mx-0">{t("Personal projects")}</h3>
-      <div className="personal-projects grid gap-[0.875rem] mb-4 grid-cols-3 items-stretch compact:grid-cols-1">
-        <article className="experience-card glass personal-project flex h-full flex-col rounded-[1rem] min-w-0 px-[1.1875rem] py-[1.3125rem] compact:p-5 phone:p-4">
-          <div className="project-topline flex mb-3"><span className="progress-badge text-[0.625rem] text-[color:#53756b] bg-[#e7f0eb] rounded-[1.25rem] whitespace-nowrap px-[0.5625rem] py-[0.1875rem]">{t("In development")}</span></div>
-          <h3 className="font-medium text-[1.3125rem] leading-[1.35] min-h-[3.6rem] compact:min-h-0 tracking-[-0.03125rem] mt-0 mb-3 mx-0">JP-Dict</h3>
-          <p className="body-copy text-[0.75rem] text-[color:var(--muted)] leading-[1.85] m-0 compact:text-[0.75rem]">{t("A Japanese learning web app with word search, grammar lessons, quizzes, favorite words, and study history. Inspired by my own Japanese study.")}</p>
-          <div className="tags flex flex-wrap gap-[0.3125rem] mt-[0.9375rem]"><span className="text-[0.5625rem] bg-[rgba(225,233,242,.45)] rounded-[0.3125rem] text-[color:#65798e] px-[0.4375rem] py-[0.1875rem]">Next.js</span><span className="text-[0.5625rem] bg-[rgba(225,233,242,.45)] rounded-[0.3125rem] text-[color:#65798e] px-[0.4375rem] py-[0.1875rem]">React</span><span className="text-[0.5625rem] bg-[rgba(225,233,242,.45)] rounded-[0.3125rem] text-[color:#65798e] px-[0.4375rem] py-[0.1875rem]">TypeScript</span><span className="text-[0.5625rem] bg-[rgba(225,233,242,.45)] rounded-[0.3125rem] text-[color:#65798e] px-[0.4375rem] py-[0.1875rem]">Tailwind CSS</span><span className="text-[0.5625rem] bg-[rgba(225,233,242,.45)] rounded-[0.3125rem] text-[color:#65798e] px-[0.4375rem] py-[0.1875rem]">SQLite</span><span className="text-[0.5625rem] bg-[rgba(225,233,242,.45)] rounded-[0.3125rem] text-[color:#65798e] px-[0.4375rem] py-[0.1875rem]">NextAuth.js</span></div>
-          <details className="mt-[1.125rem] [border-top:0.0625rem_solid_var(--line)]">
-            <summary className="
-              list-none flex justify-between items-center pt-[0.8125rem] pb-0 text-[0.6875rem] text-[color:#536b83]
-              cursor-pointer gap-[0.625rem] px-0 [&::-webkit-details-marker]:hidden
-              ">{t("Project plan & technical direction")}{" "}<span className="text-[1.0625rem] [transition:transform_.2s] [details[open]_&]:[transform:rotate(45deg)]" aria-hidden="true">+</span></summary>
-            <p className="body-copy text-[0.75rem] text-[color:var(--muted)] leading-[1.85] mt-3 mb-0 mx-0 compact:text-[0.75rem]">{t("I’m developing this project to support my own Japanese study while practicing features built around user accounts and saved data. The current version includes:")}</p>
-            <ul className="pl-[1.125rem] mt-3 mb-0 text-[0.6875rem] text-[color:var(--muted)] leading-[1.9] mx-0">
-              <li>{t("Japanese word search and grammar lessons.")}</li>
-              <li>{t("Quizzes, favorite words, and study history.")}</li>
-              <li>{t("User accounts with NextAuth.js, so study data is saved per user.")}</li>
-              <li>{t("A Next.js and TypeScript app with SQLite storage, styled with Tailwind CSS.")}</li>
-            </ul>
-            <p className="
-              project-stage-note text-[0.625rem] text-[color:var(--muted)] leading-[1.8] mt-[0.875rem] mb-0
-              bg-[rgba(230,236,244,.4)] rounded-[0.4375rem] px-3 py-[0.625rem] mx-0
-              ">{t("The live app is an early version; more features are being added.")}</p>
-          </details>
-          <div className="mt-auto pt-[0.875rem]">
-            <div className="project-actions flex flex-wrap gap-x-[1.125rem] gap-y-2 pt-[0.8125rem] [border-top:0.0625rem_solid_var(--line)]"><a className="thesis-link inline-block text-[0.6875rem] text-[color:#536b83] hover:underline" href="https://jp-dict-five.vercel.app/" target="_blank" rel="noopener noreferrer">{t("Live app ↗")}</a><a className="thesis-link inline-block text-[0.6875rem] text-[color:#536b83] hover:underline" href="https://github.com/fadiyaha30/jp-dict" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
-          </div>
-        </article>
-        <article className="experience-card glass personal-project flex h-full flex-col rounded-[1rem] min-w-0 px-[1.1875rem] py-[1.3125rem] compact:p-5 phone:p-4">
-          <div className="project-topline flex mb-3"><span className="progress-badge text-[0.625rem] text-[color:#53756b] bg-[#e7f0eb] rounded-[1.25rem] whitespace-nowrap px-[0.5625rem] py-[0.1875rem]">{t("In development")}</span></div>
-          <h3 className="font-medium text-[1.3125rem] leading-[1.35] min-h-[3.6rem] compact:min-h-0 tracking-[-0.03125rem] mt-0 mb-3 mx-0">Cycling Pit Stops</h3>
-          <p className="body-copy text-[0.75rem] text-[color:var(--muted)] leading-[1.85] m-0 compact:text-[0.75rem]">{t("A mobile-friendly web app for finding toilets, cafés, rest areas, and repair help during a bicycle ride. Inspired by my own cycling experiences.")}</p>
-          <div className="tags flex flex-wrap gap-[0.3125rem] mt-[0.9375rem]"><span className="text-[0.5625rem] bg-[rgba(225,233,242,.45)] rounded-[0.3125rem] text-[color:#65798e] px-[0.4375rem] py-[0.1875rem]">Next.js</span><span className="text-[0.5625rem] bg-[rgba(225,233,242,.45)] rounded-[0.3125rem] text-[color:#65798e] px-[0.4375rem] py-[0.1875rem]">TypeScript</span><span className="text-[0.5625rem] bg-[rgba(225,233,242,.45)] rounded-[0.3125rem] text-[color:#65798e] px-[0.4375rem] py-[0.1875rem]">Python / Django</span><span className="text-[0.5625rem] bg-[rgba(225,233,242,.45)] rounded-[0.3125rem] text-[color:#65798e] px-[0.4375rem] py-[0.1875rem]">GeoDjango</span><span className="text-[0.5625rem] bg-[rgba(225,233,242,.45)] rounded-[0.3125rem] text-[color:#65798e] px-[0.4375rem] py-[0.1875rem]">PostGIS</span></div>
-          <details className="mt-[1.125rem] [border-top:0.0625rem_solid_var(--line)]">
-            <summary className="
-              list-none flex justify-between items-center pt-[0.8125rem] pb-0 text-[0.6875rem] text-[color:#536b83]
-              cursor-pointer gap-[0.625rem] px-0 [&::-webkit-details-marker]:hidden
-              ">{t("Project plan & technical direction")}{" "}<span className="text-[1.0625rem] [transition:transform_.2s] [details[open]_&]:[transform:rotate(45deg)]" aria-hidden="true">+</span></summary>
-            <p className="body-copy text-[0.75rem] text-[color:var(--muted)] leading-[1.85] mt-3 mb-0 mx-0 compact:text-[0.75rem]">{t("I’m developing this project to connect my full-stack experience with Python and geographic data. The current plan includes:")}</p>
-            <ul className="pl-[1.125rem] mt-3 mb-0 text-[0.6875rem] text-[color:var(--muted)] leading-[1.9] mx-0">
-              <li>{t("Nearby search by need and distance, with a map and an accessible list view.")}</li>
-              <li>{t("Hand-checked cycling stops alongside imported OpenStreetMap places, clearly labeled by source and verification status.")}</li>
-              <li>{t("A Python import pipeline and spatial queries using Django REST Framework, GeoDjango, and PostgreSQL/PostGIS.")}</li>
-              <li>{t("Japanese and English interfaces, manual location selection, and useful fallbacks when local data is limited.")}</li>
-            </ul>
-            <p className="
-              project-stage-note text-[0.625rem] text-[color:var(--muted)] leading-[1.8] mt-[0.875rem] mb-0
-              bg-[rgba(230,236,244,.4)] rounded-[0.4375rem] px-3 py-[0.625rem] mx-0
-              ">{t("Scope and architecture are documented; implementation is ongoing. Features and stack shown here are planned.")}</p>
-          </details>
-          <div className="mt-auto pt-[0.875rem]">
-            <p className="
-            project-links-note text-[0.625rem] text-[color:var(--muted)] leading-[1.8] mt-0 mb-0
-            pt-[0.8125rem] [border-top:0.0625rem_solid_var(--line)] mx-0
-            ">{t("GitHub and live demo links will be added when ready.")}</p>
-          </div>
-        </article>
-        <article className="experience-card glass personal-project flex h-full flex-col rounded-[1rem] min-w-0 px-[1.1875rem] py-[1.3125rem] compact:p-5 phone:p-4">
-          <div className="project-topline flex mb-3"><span className="progress-badge text-[0.625rem] text-[color:#53756b] bg-[#e7f0eb] rounded-[1.25rem] whitespace-nowrap px-[0.5625rem] py-[0.1875rem]">{t("In development")}</span></div>
-          <h3 className="font-medium text-[1.3125rem] leading-[1.35] min-h-[3.6rem] compact:min-h-0 tracking-[-0.03125rem] mt-0 mb-3 mx-0">Travel Log</h3>
-          <p className="body-copy text-[0.75rem] text-[color:var(--muted)] leading-[1.85] m-0 compact:text-[0.75rem]">{t("A private travel diary organized around trips, with photos, notes, and places kept together. Designed for quick journaling on the road and selective sharing with friends.")}</p>
-          <div className="tags flex flex-wrap gap-[0.3125rem] mt-[0.9375rem]"><span className="text-[0.5625rem] bg-[rgba(225,233,242,.45)] rounded-[0.3125rem] text-[color:#65798e] px-[0.4375rem] py-[0.1875rem]">Next.js</span><span className="text-[0.5625rem] bg-[rgba(225,233,242,.45)] rounded-[0.3125rem] text-[color:#65798e] px-[0.4375rem] py-[0.1875rem]">TypeScript</span><span className="text-[0.5625rem] bg-[rgba(225,233,242,.45)] rounded-[0.3125rem] text-[color:#65798e] px-[0.4375rem] py-[0.1875rem]">Laravel</span><span className="text-[0.5625rem] bg-[rgba(225,233,242,.45)] rounded-[0.3125rem] text-[color:#65798e] px-[0.4375rem] py-[0.1875rem]">Sanctum</span><span className="text-[0.5625rem] bg-[rgba(225,233,242,.45)] rounded-[0.3125rem] text-[color:#65798e] px-[0.4375rem] py-[0.1875rem]">PostgreSQL</span><span className="text-[0.5625rem] bg-[rgba(225,233,242,.45)] rounded-[0.3125rem] text-[color:#65798e] px-[0.4375rem] py-[0.1875rem]">Cloudflare R2</span></div>
-          <details className="mt-[1.125rem] [border-top:0.0625rem_solid_var(--line)]">
-            <summary className="
-              list-none flex justify-between items-center pt-[0.8125rem] pb-0 text-[0.6875rem] text-[color:#536b83]
-              cursor-pointer gap-[0.625rem] px-0 [&::-webkit-details-marker]:hidden
-              ">{t("Project plan & technical direction")}{" "}<span className="text-[1.0625rem] [transition:transform_.2s] [details[open]_&]:[transform:rotate(45deg)]" aria-hidden="true">+</span></summary>
-            <p className="body-copy text-[0.75rem] text-[color:var(--muted)] leading-[1.85] mt-3 mb-0 mx-0 compact:text-[0.75rem]">{t("I’m developing this project to deepen my backend skills alongside a responsive frontend. The current plan includes:")}</p>
-            <ul className="pl-[1.125rem] mt-3 mb-0 text-[0.6875rem] text-[color:var(--muted)] leading-[1.9] mx-0">
-              <li>{t("Accounts, trip timelines, diary entries, and private photo uploads.")}</li>
-              <li>{t("Offline drafts with safe retries, using IndexedDB and unique entry identifiers to prevent duplicates.")}</li>
-              <li>{t("Read-only trip links with explicit per-entry sharing and approximate locations by default.")}</li>
-              <li>{t("A Laravel API with ownership policies and Sanctum authentication, plus direct uploads to private Cloudflare R2 storage.")}</li>
-              <li>{t("Later milestones for maps, memory browsing, and PDF/ZIP exports.")}</li>
-            </ul>
-            <p className="
-              project-stage-note text-[0.625rem] text-[color:var(--muted)] leading-[1.8] mt-[0.875rem] mb-0
-              bg-[rgba(230,236,244,.4)] rounded-[0.4375rem] px-3 py-[0.625rem] mx-0
-              ">{t("Scope and architecture are documented; implementation is ongoing. Features and stack shown here are planned. Travel Log is the working name.")}</p>
-          </details>
-          <div className="mt-auto pt-[0.875rem]">
-            <p className="
-            project-links-note text-[0.625rem] text-[color:var(--muted)] leading-[1.8] mt-0 mb-0
-            pt-[0.8125rem] [border-top:0.0625rem_solid_var(--line)] mx-0
-            ">{t("GitHub and live demo links will be added when ready.")}</p>
-          </div>
-        </article>
+      <div className="personal-projects grid grid-cols-[minmax(0,3fr)_minmax(0,2fr)] items-start gap-[0.875rem] mb-4 compact:grid-cols-1">
+        {personalProjects.map((project) => (
+          <article key={project.title} className={`glass rounded-[1rem] min-w-0 px-[1.1875rem] py-[1.3125rem] compact:p-5 phone:p-4 ${project.featured ? "bg-white/80" : ""}`}>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-3">
+              {project.featured && <span className="text-[0.625rem] font-semibold text-[color:var(--accent)]">{t("Featured project")}</span>}
+              <span className={`text-[0.625rem] rounded-[1.25rem] px-[0.5625rem] py-[0.1875rem] ${project.featured ? "bg-[#e7f0eb] text-[#53756b]" : "bg-[#e8edf5] text-[#536b83]"}`}>
+                {t(project.featured ? "Live" : "In development")}
+              </span>
+            </div>
+            <h4 className={`font-medium leading-[1.35] tracking-[-0.03125rem] m-0 ${project.featured ? "text-[1.625rem]" : "text-[1.3125rem]"}`}>{project.title}</h4>
+            <p className="mt-1 mb-3 text-[0.75rem] font-semibold text-[color:var(--accent)]">{t(project.subtitle)}</p>
+            <p className="m-0 text-[0.75rem] leading-[1.85] text-[color:var(--muted)]">{t(project.description)}</p>
+            <p className="mt-3 mb-0 text-[0.75rem] font-medium leading-[1.75]">{t(project.highlight)}</p>
+            <div className="flex flex-wrap gap-[0.3125rem] mt-3">
+              {project.tags.map((tag) => <span key={tag} className="text-[0.625rem] bg-[#e1e9f273] rounded-[0.3125rem] text-[#536b83] px-[0.4375rem] py-[0.1875rem]">{tag}</span>)}
+            </div>
+            <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-[0.6875rem] font-medium text-[color:var(--accent)] [&>a]:inline-flex [&>a]:min-h-[2.2rem] [&>a]:items-center">
+              <WebsiteLink href={project.liveUrl}>{t(project.featured ? "Live Application" : "Live Preview")}</WebsiteLink>
+              <WebsiteLink href={project.githubUrl}>{t(project.githubLabel)}</WebsiteLink>
+            </div>
+            {project.previewNote && <p className="mt-0 mb-3 text-[0.625rem] leading-[1.7] text-[color:var(--muted)]">{t(project.previewNote)}</p>}
+            <details className="mt-2 [border-top:0.0625rem_solid_var(--line)]">
+              <summary className="list-none flex justify-between items-center gap-3 min-h-[2.2rem] text-[0.6875rem] text-[#536b83] cursor-pointer [&::-webkit-details-marker]:hidden">
+                {t("Technical details")}{" "}<span className="text-[1.0625rem] [transition:transform_.2s] [details[open]_&]:[transform:rotate(45deg)]" aria-hidden="true">+</span>
+              </summary>
+              <ul className="mt-1 mb-0 pl-[1.125rem] space-y-1 text-[0.6875rem] leading-[1.8] text-[color:var(--muted)]">
+                {project.details.map((detail) => <li key={detail}>{t(detail)}</li>)}
+              </ul>
+            </details>
+          </article>
+        ))}
       </div>
       <h3 className="project-group-heading academic-heading font-[550] text-[0.9375rem] tracking-[-0.015625rem] mt-[1.875rem] mb-4 text-[color:#65778b] mx-0">{t("Academic projects")}</h3>
       <article className="experience-card glass thesis-card rounded-[1rem] [scroll-margin-top:7.5rem] max-w-none px-[1.6875rem] py-6 compact:p-5 phone:p-4" id="thesis">
