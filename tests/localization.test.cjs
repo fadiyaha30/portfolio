@@ -62,9 +62,20 @@ for (const locale of ['en', 'ja']) {
     assert.match(credentials, locale === 'ja' ? /インドネシア語.*母語/ : /Indonesian.*Native/);
     assert.match(credentials, locale === 'ja' ? /JLPT N3に向けて学習中/ : /Studying for JLPT N3/);
     const thesis = html.slice(html.indexOf('id="thesis"'), html.indexOf('<section id="certifications"'));
-    assert.match(thesis, /Simulasi Deteksi Mobil menggunakan Algoritma YOLO/);
-    assert.match(thesis, /YOLOv5s.*width:76\.5%.*76\.5%/);
-    assert.match(thesis, /YOLOv5l.*width:78\.1%.*78\.1%/);
+    const [thesisLabel, thesisTitle, researchDescription, methodology, results, ...flow] = locale === 'ja'
+      ? ['卒業研究', '画像認識による車両検出と自動遮断機の制御', 'コンピュータビジョンとハードウェアを組み合わせ、車両を検出して遮断機を自動制御する試作機を開発しました。研究では、模型車両を使った実験環境で検証を行いました。', '研究手法', '模型車両60台のデータセットを用いてYOLOv5sとYOLOv5lを比較しました。論文で報告された精度はそれぞれ76.5%と78.1%で、より高い精度を示したYOLOv5lを試作機に採用しました。', 'ESP32-CAMで撮影', 'YOLOv5で物体検出', 'Arduinoで制御', 'サーボで遮断機を開閉']
+      : ['UNDERGRADUATE THESIS', 'Computer Vision-Based Vehicle Detection and Automatic Barrier System', 'Developed a prototype that integrates computer vision and hardware to detect vehicles and automatically control a barrier, using toy cars in a controlled research environment.', 'Research methodology', 'Compared YOLOv5s and YOLOv5l using a dataset of 60 toy cars. YOLOv5l achieved a higher reported accuracy of 78.1% compared with 76.5% and was selected for the prototype.', 'ESP32-CAM image capture', 'YOLOv5 object detection', 'Arduino control', 'Servo-operated barrier'];
+    const [overview, details] = thesis.split('<details');
+    assert.equal([...thesis.matchAll(/<details\b/g)].length, 1);
+    for (const copy of [thesisLabel, thesisTitle, researchDescription]) assert.ok(overview.includes(copy));
+    const diagram = overview.match(/<figure\b[^>]*>.*?<\/figure>/)[0];
+    assert.deepEqual([...diagram.matchAll(/<li\b.*?<\/li>/g)].map(match => match[0].replace(/<[^>]+>|→/g, '')), flow);
+    const tags = overview.slice(overview.indexOf('</figure>'));
+    assert.deepEqual([...tags.matchAll(/<span[^>]*>([^<]+)<\/span>/g)].map(match => match[1]), ['Python', 'YOLOv5', 'Arduino C/C++', 'ESP32-CAM']);
+    assert.doesNotMatch(overview, /Simulasi Deteksi Mobil|76\.5%|78\.1%/);
+    assert.doesNotMatch(details.split('>')[0], /\bopen=/);
+    assert.ok(details.includes(`>${methodology} `));
+    assert.ok(details.includes(results));
     assert.match(thesis, /href="https:\/\/etd.repository.ugm.ac.id\/penelitian\/detail\/233753"/);
     const hero = html.slice(html.indexOf('<section class="hero '), html.indexOf('<section id="achievements"'));
     assert.match(hero, locale === 'ja' ? /2024年から本番環境で稼働するアプリケーション/ : /production applications since 2024/);
