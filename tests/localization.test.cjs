@@ -52,8 +52,8 @@ for (const locale of ['en', 'ja']) {
     assert.match(skills, /id="filter-status"[^>]*role="status"/);
     assert.match(skills, /id="ai-engineering-heading"/);
     const localizedHeadings = locale === 'ja'
-      ? ['現在の開発の土台', 'AIを活用した開発', '検証する']
-      : ['My current engineering foundation.', 'AI-Assisted Engineering', 'Validate'];
+      ? ['主な使用技術', 'AIを活用した開発', '検証する']
+      : ['Core expertise', 'AI-Assisted Engineering', 'Validate'];
     for (const heading of localizedHeadings) assert.ok(skills.includes(heading));
     const education = html.slice(html.indexOf('<section id="education"'), html.indexOf('<section id="certifications"'));
     const credentials = html.slice(html.indexOf('<section id="certifications"'), html.indexOf('<section id="contact"'));
@@ -179,6 +179,25 @@ test('language metadata has distinct canonical URLs and reciprocal language alte
     for (const image of [metadata.openGraph.images[0], metadata.twitter.images[0]]) {
       assert.ok(existsSync(resolve(__dirname, '../public' + image.url)));
     }
+  }
+});
+
+test('core technologies stay visible while skill filters change', () => {
+  let selected = null;
+  const react = { useState: () => [selected, next => { selected = next; }] };
+  const Skills = loadTypeScript('components/Skills.tsx', {react}).default;
+  for (const locale of ['en', 'ja']) {
+    selected = null;
+    const render = () => Skills({locale});
+    const filters = render().props.children.find(child => child.props.role === 'group').props.children;
+    const backend = filters.find(button => button.key === 'Backend & data');
+    backend.props.onClick();
+    const filtered = renderToStaticMarkup(render());
+    const core = filtered.match(/<ul[^>]*class="[^"]*flex-wrap[^"]*"[^>]*>(.*?)<\/ul>/)[1];
+    assert.deepEqual([...core.matchAll(/<li[^>]*>([^<]+)<\/li>/g)].map(match => match[1]), ['TypeScript', 'JavaScript', 'React', 'Next.js']);
+    assert.equal([...filtered.matchAll(/class="skill-card /g)].length, 1);
+    filters[0].props.onClick();
+    assert.equal([...renderToStaticMarkup(render()).matchAll(/class="skill-card /g)].length, 7);
   }
 });
 
