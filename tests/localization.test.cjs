@@ -79,7 +79,7 @@ for (const locale of ['en', 'ja']) {
     const navigation = html.slice(html.indexOf('<nav id="main-navigation"'), html.indexOf('</nav>'));
     const contact = html.slice(html.indexOf('<section id="contact"'), html.indexOf('</main>'));
     const [experienceLabel, resumeLabel, availability, requestSubject] = locale === 'ja'
-      ? ['職務経歴を見る', '応募書類のご案内', 'ご希望に応じて、英語・日本語の応募書類をお送りします。', '応募書類の送付依頼']
+      ? ['職務経歴を見る', '応募書類のご案内', '英語・日本語の応募書類は、ご希望に応じてお送りします。', '応募書類の送付依頼']
       : ['View my experience', 'View résumé options', 'Available in English and Japanese upon request.', 'Résumé request'];
     assert.ok(hero.includes(`href="#experience">${experienceLabel}`));
     assert.ok(hero.includes(`href="#contact">${resumeLabel}`));
@@ -96,6 +96,12 @@ for (const locale of ['en', 'ja']) {
     }
     assert.match(hero, /srcSet="[^"]*faya-480\.webp 480w, [^"]*faya-800\.webp 800w"/i);
     assert.match(hero, /fetchPriority="high"/i);
+    const [contactHeading, contactDescription] = locale === 'ja'
+      ? ['お問い合わせ', 'お仕事や共同開発のご相談など、お気軽にご連絡ください。']
+      : ['Let&#x27;s connect.', 'Feel free to reach out for opportunities, collaborations, or just to say hello.'];
+    assert.ok(contact.includes(`>${contactHeading}</h2>`));
+    assert.ok(contact.includes(contactDescription));
+    assert.doesNotMatch(contact, /Get in touch|build something meaningful/);
     assert.ok(contact.includes(availability));
     assert.ok(contact.includes('href="mailto:fayadin.work@gmail.com"'));
     assert.ok(contact.includes('href="https://github.com/fadiyaha30"'));
