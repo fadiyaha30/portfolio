@@ -12,7 +12,6 @@ type CompanyProject = {
   team?: Message;
   featureLink?: { href: string; label: Message };
   detailsLabel?: Message;
-  summary: Message;
   items: Message[];
   tags: string[];
 };
@@ -22,13 +21,13 @@ const piaryProjects: CompanyProject[] = [
     title: "Aeta — Pregnancy & Healthcare Information",
     id: "experience-aeta",
     href: "https://www.aeta-baby.jp/",
-    context: "A service providing pregnancy, childbirth, and medical facility information.",
+    context: "A platform providing pregnancy, childbirth, and medical facility information.",
     role: "Primary Developer",
     period: "Apr 2024 — Present",
     team: "Team of 2",
-    summary: "Planned, built, and launched a pregnancy weight calculator that reached #1 in Aeta's monthly page-view ranking.",
     featureLink: { href: "https://www.aeta-baby.jp/weight-calculation", label: "Open the pregnancy weight calculator" },
     items: [
+      "Planned, built, and launched a pregnancy weight calculator that reached #1 in Aeta's monthly page-view ranking.",
       "Lead frontend and backend development, working with the sales team to clarify requirements and shape new features and fixes.",
       "Developed and improved Strapi-based management for articles and medical supervisor profiles.",
       "Improved article cards, related-article display, and content previews.",
@@ -44,8 +43,8 @@ const piaryProjects: CompanyProject[] = [
     role: "Primary Developer",
     period: "Dec 2025 — Present",
     team: "Team of 3",
-    summary: "Joined the multi-tenant SaaS project mid-development and became its primary developer. Independently designed and implemented the Operator Admin area.",
     items: [
+      "Joined the multi-tenant SaaS project mid-development and became its primary developer. Independently designed and implemented the Operator Admin area.",
       "Implemented organization creation and management, and invitations for initial administrators.",
       "Implemented access control based on user roles.",
       "Implemented and tested proxy login using temporary sessions.",
@@ -61,8 +60,8 @@ const piaryProjects: CompanyProject[] = [
     context: "A customer help site for finding answers to common questions.",
     role: "Sole Developer",
     period: "Dec 2024 — Present",
-    summary: "Independently designed, built, tested, and released the production FAQ site and its content management panel.",
     items: [
+      "Independently designed, built, tested, and released the production FAQ site and its content management panel.",
       "Integrated the database with Prisma to support FAQ display and content management.",
       "Implemented authentication with NextAuth.js.",
       "Implemented access control based on user roles.",
@@ -78,11 +77,11 @@ const piaryProjects: CompanyProject[] = [
     role: "Development Team Member (frontend focus)",
     period: "Jun 2026 — Present",
     team: "Team of 2",
-    summary: "Helped migrate PHP-based screens to React, improved guest check-in, and restored the development and release workflow.",
     items: [
+      "Helped migrate existing PHP-based screens to React.",
       "Updated the UI and fixed bugs in manual and QR-code guest check-in.",
       "Contributed to development and verification of existing Stripe payment and Laravel Reverb real-time communication features.",
-      "Resolved deployment issues and fixed inconsistencies between Git branches.",
+      "Resolved deployment issues and fixed inconsistencies between Git branches, restoring the development and release workflow.",
       "Handled deployments with Coolify, following the standard release procedure.",
     ],
     tags: ["React", "TypeScript", "Tailwind CSS", "Inertia.js", "Laravel", "Coolify"],
@@ -90,13 +89,14 @@ const piaryProjects: CompanyProject[] = [
   {
     title: "Rakuraku Enkai — Internal Management System",
     context: "An internal system for managing business operations.",
-    role: "Developer responsible for the management system",
+    role: "Primary Developer & Project Manager",
     period: "Nov 2026 — Present",
-    summary: "Taking ownership of the existing management system.",
-    detailsLabel: "Current responsibilities",
+    team: "Team of 2",
     items: [
+      "Leading development and managing the project within a two-person team.",
+      "Taking ownership of the existing management system.",
       "Reviewing the existing codebase and learning the business workflows it supports.",
-      "Coordinating requirements with the relevant stakeholders.",
+      "Coordinating requirements and development priorities with the relevant stakeholders.",
     ],
     tags: ["React", "TypeScript", "PHP", "LocalStack"],
   },
@@ -134,33 +134,32 @@ export default function Experience({ locale }: LocalizedProps) {
           </div>
           <div className="company-projects mt-[1.4375rem] pt-5 [border-top:0.0625rem_solid_var(--line)]">
             <span className="small-label text-[0.625rem] font-semibold tracking-[0.10625rem] text-[color:var(--accent)]">{t("PROJECT CONTRIBUTIONS")}</span>
-            {piaryProjects.map((project, index) => (
-              <article key={project.title} id={project.id} tabIndex={project.id ? -1 : undefined} className={`nested-project ${index === 0 ? "mt-[0.9375rem]" : "mt-[0.875rem]"} bg-[rgba(239,243,249,.45)] [border:0.0625rem_solid_rgba(107,129,154,.1)] rounded-[0.75rem] p-5 compact:p-4 phone:p-3 phone:-mx-1`}>
-                <h4 className="text-[0.9375rem] leading-[1.5] font-semibold mt-0 mb-2 tracking-[-0.0125rem] mx-0 compact:text-[0.875rem]">
+            {piaryProjects.map((project) => (
+              <article key={project.title} id={project.id} tabIndex={project.id ? -1 : undefined} className="nested-project mt-3 rounded-[0.75rem] bg-[rgba(239,243,249,.2)] [border:0.0625rem_solid_var(--line)] px-4 py-3 phone:px-3">
+                <h4 className="text-[0.9375rem] leading-[1.5] font-semibold mt-0 mb-1 tracking-[-0.0125rem] mx-0 compact:text-[0.875rem]">
                   {project.href ? <WebsiteLink href={project.href}>{t(project.title)}</WebsiteLink> : t(project.title)}
                 </h4>
-                <p className="project-context text-[0.75rem] text-[color:var(--muted)] leading-[1.8] mt-0 mb-[0.8125rem] mx-0">{t(project.context)}</p>
-                <p className="project-role text-[0.6875rem] font-semibold text-[color:#536b83] mt-0 mb-1 mx-0">
+                <p className="project-role text-[0.6875rem] font-medium leading-[1.65] text-[color:#536b83] m-0">
                   {t(project.role)}
                   <span className="font-normal text-[color:var(--muted)]">{"\u00a0· "}<Phrases text={[t(project.period), ...(project.team ? [t(project.team)] : [])].join(" · ")} /></span>
                 </p>
-                <p className="body-copy text-[0.8125rem] font-medium leading-[1.7] mx-0 mt-3 mb-0 compact:text-[0.75rem]">{t(project.summary)}</p>
-                {project.featureLink && (
-                  <p className="mx-0 mt-2 mb-0 text-[0.6875rem] text-[color:var(--accent)]">
-                    <WebsiteLink href={project.featureLink.href}>{t(project.featureLink.label)}</WebsiteLink>
-                  </p>
-                )}
-                <div className="tags flex flex-wrap gap-[0.4375rem] mt-3">
+                <p className="project-context mt-2 mb-0 text-[0.75rem] leading-[1.75] text-[color:var(--muted)]">{t(project.context)}</p>
+                <div className="tags flex flex-wrap gap-[0.4375rem] mt-2">
                   {project.tags.map((tag) => <span key={tag} className={tagClass}>{tag}</span>)}
                 </div>
-                <details className="mt-[0.9375rem] [border-top:0.0625rem_solid_var(--line)]">
+                <details className="mt-2 [border-top:0.0625rem_solid_var(--line)]">
                   <summary className="
-                    list-none flex justify-between items-center min-h-[2.2rem] pt-2 text-[0.6875rem] text-[color:#536b83]
+                    list-none flex justify-between items-center min-h-[2.2rem] text-[0.6875rem] text-[color:#536b83]
                     cursor-pointer px-0 [&::-webkit-details-marker]:hidden
                     ">{t(project.detailsLabel ?? "My contributions")}{" "}<span className="text-[1.0625rem] [transition:transform_.2s] [details[open]_&]:[transform:rotate(45deg)]" aria-hidden="true">+</span></summary>
-                  <ul className="pl-[1.125rem] mt-3 mb-0 text-[0.75rem] text-[color:var(--muted)] leading-[1.9] mx-0">
+                  <ul className="pl-[1.125rem] mt-1 mb-0 text-[0.75rem] text-[color:var(--muted)] leading-[1.9] mx-0">
                     {project.items.map((item) => <li key={item}>{t(item)}</li>)}
                   </ul>
+                  {project.featureLink && (
+                    <p className="mt-2 mb-0 text-[0.6875rem] text-[color:var(--accent)]">
+                      <WebsiteLink href={project.featureLink.href}>{t(project.featureLink.label)}</WebsiteLink>
+                    </p>
+                  )}
                 </details>
               </article>
             ))}
