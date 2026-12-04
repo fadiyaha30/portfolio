@@ -63,12 +63,9 @@ export default function Skills({ locale }: LocalizedProps) {
         <span className="number text-[0.625rem] text-[color:var(--muted)]" aria-hidden="true">04</span>
         <h2 className="font-[550] text-[1.375rem] tracking-[-0.0375rem] m-0 compact:text-[1.25rem]">{t("Tools & technologies")}</h2>
       </div>
-      <div className="glass rounded-[1rem] mb-5 px-6 py-5 compact:p-5 phone:p-4">
-        <h3 className="m-0 text-[1.125rem] font-semibold leading-[1.4]">{t("My current engineering foundation.")}</h3>
-        <p className="mt-2 mb-0 text-[0.75rem] leading-[1.8] text-[color:var(--muted)]">
-          {t("Professional experience building full-stack applications, from user interfaces and business logic to authentication, data management, and production delivery.")}
-        </p>
-        <ul role="list" className="m-0 mt-3 p-0 list-none flex flex-wrap gap-2">
+      <div className="mb-5">
+        <h3 className="m-0 text-[0.8125rem] font-semibold">{t("Core expertise")}</h3>
+        <ul role="list" className="m-0 mt-2 p-0 list-none flex flex-wrap gap-2">
           {coreTechnologies.map((technology) => (
             <li key={technology} className="rounded-[0.375rem] bg-[#e7edf4] px-2 py-1 text-[0.6875rem] font-semibold text-[#465e77]">{technology}</li>
           ))}
