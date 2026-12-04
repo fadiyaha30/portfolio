@@ -86,6 +86,31 @@ for (const locale of ['en', 'ja']) {
     assert.ok(achievements.includes(evaluationName) && experience.includes(evaluationName));
     assert.ok(achievements.includes('href="#experience-360-evaluation"'));
     assert.doesNotMatch(achievements, /Employee Evaluation Platform|proxy sign-in/);
+    const companyProjects = [...experience.matchAll(/<article\b[^>]*class="nested-project [^"]*"[^>]*>(.*?)<\/article>/gs)];
+    assert.equal(companyProjects.length, 5);
+    const contributions = locale === 'ja'
+      ? [/月間ページビューランキングで1位/, /単独で設計・実装/, /設計から実装・テスト・公開まで一人で/, /開発・リリースフローを復旧/, /既存の管理システムの引き継ぎ/]
+      : [/reached #1 in Aeta/, /Independently designed and implemented the Operator Admin area/, /Independently designed, built, tested, and released/, /restoring the development and release workflow/, /Taking ownership of the existing management system/];
+    for (const [index, [, card]] of companyProjects.entries()) {
+      const [overview, details] = card.split('<details');
+      assert.match(overview, /<h4.*?<\/h4>.*project-role.*project-context.*class="tags /);
+      assert.doesNotMatch(overview, contributions[index]);
+      assert.doesNotMatch(details.split('>')[0], /\bopen=/);
+      assert.match(details, contributions[index]);
+    }
+    const [enkaiOverview, enkaiDetails] = companyProjects[4][1].split('<details');
+    const [enkaiRole, enkaiPeriod, enkaiTeam, enkaiLabel, ...enkaiResponsibilities] = locale === 'ja'
+      ? ['メイン開発担当兼プロジェクトマネージャー', '2026年11月〜現在', '2名体制', '担当したこと', '2名体制で開発を主導し、プロジェクト管理も担当しています。', '既存の管理システムの引き継ぎを進めています。', '既存のコードベースを確認し、システムが支える業務フローを把握しています。', '関係者と要件をすり合わせ、開発の優先順位を調整しています。']
+      : ['Primary Developer &amp; Project Manager', 'Nov 2026 — Present', 'Team of 2', 'My contributions', 'Leading development and managing the project within a two-person team.', 'Taking ownership of the existing management system.', 'Reviewing the existing codebase and learning the business workflows it supports.', 'Coordinating requirements and development priorities with the relevant stakeholders.'];
+    for (const meta of [enkaiRole, enkaiPeriod, enkaiTeam]) assert.ok(enkaiOverview.includes(meta));
+    for (const copy of [enkaiLabel, ...enkaiResponsibilities]) assert.ok(enkaiDetails.includes(copy));
+    const [aetaOverview, aetaDetails] = companyProjects[0][1].split('<details');
+    assert.match(aetaOverview, /href="https:\/\/www.aeta-baby.jp\/"/);
+    assert.doesNotMatch(aetaOverview, /weight-calculation/);
+    assert.match(aetaDetails, /href="https:\/\/www.aeta-baby.jp\/weight-calculation"/);
+    for (const target of ['experience-aeta', 'experience-360-evaluation', 'experience-piary-faq']) {
+      assert.ok(achievements.includes(`href="#${target}"`) && experience.includes(`id="${target}"`));
+    }
     assert.match(experience, /Stripe.*Laravel Reverb/);
     const navigation = html.slice(html.indexOf('<nav id="main-navigation"'), html.indexOf('</nav>'));
     const contact = html.slice(html.indexOf('<section id="contact"'), html.indexOf('</main>'));
