@@ -12,12 +12,11 @@ export default function Contact({ locale }: LocalizedProps) {
   return (
     <section id="contact" aria-labelledby="contact-heading" tabIndex={-1} className="section py-8 compact:py-[1.375rem]">
       <div className="glass rounded-[1rem] px-[1.6875rem] py-6 compact:p-5 phone:p-4">
-        <p className="m-0 mb-1 text-[0.625rem] font-semibold tracking-[0.10625rem] text-[color:var(--accent)]">{t("Get in touch")}</p>
         <h2 id="contact-heading" className="m-0 text-[1.375rem] font-[550] leading-[1.4] tracking-[-0.0375rem] text-balance compact:text-[1.25rem]">
-          {t("Let's build something meaningful.")}
+          {t("Let's connect.")}
         </h2>
-        <p className="mt-3 mb-0 max-w-[40rem] text-[0.8125rem] leading-[1.85] text-[color:var(--muted)] compact:text-[0.75rem]">
-          {t("I'm always interested in connecting with people who share a curiosity for technology and its possibilities. Whether it's an engineering opportunity, collaboration, or simply an interesting conversation, I'd love to hear from you.")}
+        <p className="mt-2 mb-0 max-w-[40rem] text-[0.8125rem] leading-[1.85] text-[color:var(--muted)] compact:text-[0.75rem]">
+          {t("Feel free to reach out for opportunities, collaborations, or just to say hello.")}
         </p>
 
         <div className="mt-5 grid grid-cols-2 gap-x-6 gap-y-4 text-[0.75rem] phone:grid-cols-1">
