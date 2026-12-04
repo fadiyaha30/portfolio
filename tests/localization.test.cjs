@@ -83,9 +83,21 @@ for (const locale of ['en', 'ja']) {
     const achievements = html.slice(html.indexOf('<section id="achievements"'), html.indexOf('<section id="about"'));
     const experience = html.slice(html.indexOf('<section id="experience"'), html.indexOf('<section id="work"'));
     const evaluationName = locale === 'ja' ? '360度評価SaaS' : '360° Employee Evaluation SaaS';
-    assert.ok(achievements.includes(evaluationName) && experience.includes(evaluationName));
-    assert.ok(achievements.includes('href="#experience-360-evaluation"'));
-    assert.doesNotMatch(achievements, /Employee Evaluation Platform|proxy sign-in/);
+    assert.ok(experience.includes(evaluationName));
+    const [achievementHeading, projectAction, ...achievementTitles] = locale === 'ja'
+      ? ['主な実績', 'プロジェクトを見る', '月間ページビュー', 'SaaSの管理機能', '単独開発']
+      : ['Selected Achievements', 'View project', 'Monthly Page Views', 'SaaS Administration', 'Independent Development'];
+    assert.match(achievements, /grid grid-cols-3 .*compact:grid-cols-1/);
+    assert.ok(achievements.includes(`>${achievementHeading}</h2>`));
+    assert.doesNotMatch(achievements, /Engineering with real-world impact|現場で役立つ仕組みをつくる/);
+    const achievementCards = [...achievements.matchAll(/<article[^>]*>(.*?)<\/article>/gs)].map(match => match[1]);
+    assert.deepEqual(achievementCards.map(card => card.match(/<h3[^>]*>(.*?)<\/h3>/)[1]), achievementTitles);
+    const projectNames = ['Aeta', evaluationName, 'PIARY FAQ'];
+    const achievementTargets = ['experience-aeta', 'experience-360-evaluation', 'experience-piary-faq'];
+    for (const [index, card] of achievementCards.entries()) {
+      assert.ok(card.includes(`href="#${achievementTargets[index]}"`));
+      assert.ok(card.includes(`>${projectAction}<span class="sr-only"> — ${projectNames[index]}</span>`));
+    }
     const companyProjects = [...experience.matchAll(/<article\b[^>]*class="nested-project [^"]*"[^>]*>(.*?)<\/article>/gs)];
     assert.equal(companyProjects.length, 5);
     const contributions = locale === 'ja'
