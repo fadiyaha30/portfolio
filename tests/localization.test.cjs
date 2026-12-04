@@ -45,16 +45,29 @@ for (const locale of ['en', 'ja']) {
       React.createElement(Portfolio, { locale })));
     assert.ok(html.includes(`<html lang="${locale}">`));
     const skills = html.slice(html.indexOf('<section id="skills"'), html.indexOf('<section id="education"'));
-    assert.match(skills, /id="skills-grid"/);
-    assert.equal([...skills.matchAll(/class="skill-card /g)].length, 7);
-    assert.equal([...skills.matchAll(/aria-controls="skills-grid"/g)].length, 8);
-    assert.equal([...skills.matchAll(/aria-pressed="true"/g)].length, 1);
-    assert.match(skills, /id="filter-status"[^>]*role="status"/);
-    assert.match(skills, /id="ai-engineering-heading"/);
-    const localizedHeadings = locale === 'ja'
-      ? ['主な使用技術', 'AIを活用した開発', '検証する']
-      : ['Core expertise', 'AI-Assisted Engineering', 'Validate'];
-    for (const heading of localizedHeadings) assert.ok(skills.includes(heading));
+    const [technologyGrid, aiEngineering] = skills.split('<section aria-labelledby="ai-engineering-heading"');
+    assert.match(technologyGrid, /skills-grid grid grid-cols-2 .*compact:grid-cols-1/);
+    assert.doesNotMatch(technologyGrid, /<button|filter-status|Core expertise|Broader engineering experience/);
+    const cards = [...technologyGrid.matchAll(/class="skill-card [^"]*">(.*?)<\/div>/g)].map(match => match[1]);
+    const categories = locale === 'ja'
+      ? ['言語', 'フロントエンド', 'バックエンド・データ', 'インフラ・デプロイ', 'テスト・開発ツール', '分析・外部連携']
+      : ['Languages', 'Frontend', 'Backend &amp; data', 'Infrastructure &amp; delivery', 'Testing &amp; tools', 'Analytics &amp; integrations'];
+    const technologies = [
+      'TypeScript · JavaScript · PHP · Python · SQL · HTML · CSS',
+      'React · Next.js · Tailwind CSS · Inertia.js',
+      'Laravel · Next.js API Routes · NextAuth.js · GraphQL · Supabase (Realtime) · Prisma · Strapi · MySQL · PostgreSQL · SQLite · Laravel Sanctum · Laravel Reverb',
+      'AWS (EC2, S3) · Vercel · Coolify · Cloudinary · Heroku · Docker · GitHub Actions · Render · Neon · LocalStack',
+      'Git · Playwright · Vitest · Pest',
+      'GA4 · Looker Studio · SEO · Stripe',
+    ];
+    assert.deepEqual(cards.map(card => card.match(/<h3[^>]*>(.*?)<\/h3>/)[1]), categories);
+    for (const [index, card] of cards.entries()) {
+      const parts = [...card.matchAll(/<span class="whitespace-nowrap">([^<]+)<\/span>/g)];
+      assert.equal(parts.map(match => match[1].replace(/ ·$/, '')).join(' · ').replace(', · ', ', '), technologies[index]);
+    }
+    assert.match(cards[0], /font-semibold[^>]*><span[^>]*>TypeScript ·<\/span> <span[^>]*>JavaScript<\/span>/);
+    assert.match(cards[1], /font-semibold[^>]*><span[^>]*>React ·<\/span> <span[^>]*>Next\.js<\/span>/);
+    assert.match(aiEngineering, locale === 'ja' ? /AIを活用した開発.*検証する/ : /AI-Assisted Engineering.*Validate/);
     const education = html.slice(html.indexOf('<section id="education"'), html.indexOf('<section id="certifications"'));
     const credentials = html.slice(html.indexOf('<section id="certifications"'), html.indexOf('<section id="contact"'));
     assert.match(education, /href="#thesis"/);
@@ -161,7 +174,9 @@ for (const locale of ['en', 'ja']) {
     assert.match(html, /mailto:fayadin.work@gmail.com/);
     assert.match(html, /https:\/\/github.com\/fadiyaha30/);
     const work = html.slice(html.indexOf('<section id="work"'), html.indexOf('<section id="skills"'));
-    assert.match(work, /personal-projects grid grid-cols-3 .*menu:grid-cols-1/);
+    const projectGrid = work.match(/class="(personal-projects [^"]+)"/)[1];
+    assert.match(projectGrid, /\bgrid-cols-3\b.*\bitems-stretch\b.*\bmenu:grid-cols-1\b/);
+    assert.doesNotMatch(projectGrid, /details\[open\]/);
     const projectCards = [...work.matchAll(/<article class="([^"]+)">(.*?)<\/article>/g)];
     assert.deepEqual(projectCards.map(card => card[2].match(/<h3[^>]*>(.*?)<\/h3>/)[1]),
       ['Futari · ふたり', 'JP-Dict', 'Travel Log']);
@@ -216,7 +231,7 @@ for (const locale of ['en', 'ja']) {
     assert.match(html, /href="\/ja" lang="ja" hrefLang="ja"/);
     assert.ok(html.includes(`href="${locale === 'ja' ? '/ja' : '/'}" lang="${locale}" hrefLang="${locale}" aria-label="${locale === 'ja' ? '日本語' : 'English'}" aria-current="page"`));
     if (locale === 'ja') {
-      for (const text of ['フルスタックエンジニア', 'キャリアの歩み', '2022年5月〜7月', '妊娠中の体重管理', '二人で学ぶ日本語', 'プライベートな旅行日記', '開発中', 'スキルのカテゴリで絞り込み']) {
+      for (const text of ['フルスタックエンジニア', 'キャリアの歩み', '2022年5月〜7月', '妊娠中の体重管理', '二人で学ぶ日本語', 'プライベートな旅行日記', '開発中']) {
         assert.ok(html.includes(text), `Missing Japanese content: ${text}`);
       }
       for (const text of ['View my experience', 'View résumé options', 'My contributions', 'In development']) {
@@ -246,25 +261,6 @@ test('language metadata has distinct canonical URLs and reciprocal language alte
     for (const image of [metadata.openGraph.images[0], metadata.twitter.images[0]]) {
       assert.ok(existsSync(resolve(__dirname, '../public' + image.url)));
     }
-  }
-});
-
-test('core technologies stay visible while skill filters change', () => {
-  let selected = null;
-  const react = { useState: () => [selected, next => { selected = next; }] };
-  const Skills = loadTypeScript('components/Skills.tsx', {react}).default;
-  for (const locale of ['en', 'ja']) {
-    selected = null;
-    const render = () => Skills({locale});
-    const filters = render().props.children.find(child => child.props.role === 'group').props.children;
-    const backend = filters.find(button => button.key === 'Backend & data');
-    backend.props.onClick();
-    const filtered = renderToStaticMarkup(render());
-    const core = filtered.match(/<ul[^>]*class="[^"]*flex-wrap[^"]*"[^>]*>(.*?)<\/ul>/)[1];
-    assert.deepEqual([...core.matchAll(/<li[^>]*>([^<]+)<\/li>/g)].map(match => match[1]), ['TypeScript', 'JavaScript', 'React', 'Next.js']);
-    assert.equal([...filtered.matchAll(/class="skill-card /g)].length, 1);
-    filters[0].props.onClick();
-    assert.equal([...renderToStaticMarkup(render()).matchAll(/class="skill-card /g)].length, 7);
   }
 });
 

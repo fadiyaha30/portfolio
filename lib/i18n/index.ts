@@ -8,12 +8,6 @@ export function getTranslator(locale: Locale) {
   return (message: Message): string => locale === "ja" ? ja[message] : message;
 }
 
-export function formatSkillCount(locale: Locale, count: number): string {
-  return locale === "ja"
-    ? `${count}件のスキルカテゴリを表示しています。`
-    : `${count} skill ${count === 1 ? "category" : "categories"} shown.`;
-}
-
 export function localePath(locale: Locale): string {
   return locale === "ja" ? "/ja" : "/";
 }

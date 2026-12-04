@@ -1,18 +1,15 @@
-"use client";
-
-import { useState } from "react";
-import { formatSkillCount, getTranslator, type LocalizedProps, type Message } from "../lib/i18n";
+import { getTranslator, type LocalizedProps, type Message } from "../lib/i18n";
 import Phrases from "./Phrases";
-
-const coreTechnologies = ["TypeScript", "JavaScript", "React", "Next.js"];
 
 const skills = [
   {
     category: "Languages",
+    emphasis: "TypeScript · JavaScript",
     technologies: "PHP · Python · SQL · HTML · CSS",
   },
   {
     category: "Frontend",
+    emphasis: "React · Next.js",
     technologies: "Tailwind CSS · Inertia.js",
   },
   {
@@ -26,21 +23,12 @@ const skills = [
   {
     category: "Testing & tools",
     technologies: "Git · Playwright · Vitest · Pest",
-    note: "I use Vitest in Futari and Pest in Travel Log.",
   },
   {
     category: "Analytics & integrations",
     technologies: "GA4 · Looker Studio · SEO · Stripe",
   },
-  {
-    category: "Academic engineering",
-    technologies: "YOLOv5 · Arduino C/C++ · ESP32-CAM",
-    note: "Used in my undergraduate vehicle detection and automatic barrier prototype.",
-  },
-] as const satisfies ReadonlyArray<{ category: Message; technologies: string; note?: Message }>;
-
-type SkillFilter = "All" | (typeof skills)[number]["category"];
-const filters: readonly SkillFilter[] = ["All", ...skills.map(({ category }) => category)];
+] as const satisfies ReadonlyArray<{ category: Message; technologies: string; emphasis?: string }>;
 
 const workflow = [
   { title: "Explore", description: "Research ideas, learn unfamiliar technologies, and understand the codebase." },
@@ -53,9 +41,6 @@ const workflow = [
 
 export default function Skills({ locale }: LocalizedProps) {
   const t = getTranslator(locale);
-  const [selected, setSelected] = useState<SkillFilter | null>(null);
-  const activeFilter = selected ?? "All";
-  const visibleSkills = activeFilter === "All" ? skills : skills.filter(({ category }) => activeFilter === category);
 
   return (
     <section id="skills" tabIndex={-1} className="section py-8 px-0 compact:py-[1.375rem]">
@@ -63,45 +48,19 @@ export default function Skills({ locale }: LocalizedProps) {
         <span className="number text-[0.625rem] text-[color:var(--muted)]" aria-hidden="true">04</span>
         <h2 className="font-[550] text-[1.375rem] tracking-[-0.0375rem] m-0 compact:text-[1.25rem]">{t("Tools & technologies")}</h2>
       </div>
-      <div className="mb-5">
-        <h3 className="m-0 text-[0.8125rem] font-semibold">{t("Core expertise")}</h3>
-        <ul role="list" className="m-0 mt-2 p-0 list-none flex flex-wrap gap-2">
-          {coreTechnologies.map((technology) => (
-            <li key={technology} className="rounded-[0.375rem] bg-[#e7edf4] px-2 py-1 text-[0.6875rem] font-semibold text-[#465e77]">{technology}</li>
-          ))}
-        </ul>
-      </div>
-
-      <h3 className="m-0 mb-1 text-[0.9375rem] font-semibold">{t("Broader engineering experience")}</h3>
-      <p className="m-0 mb-3 text-[0.75rem] leading-[1.8] text-[color:var(--muted)]">
-        {t("Additional technologies I’ve used in production, personal projects, and academic work.")}
-      </p>
-      <div className="filters flex flex-wrap gap-[0.375rem] mb-[1.125rem]" role="group" aria-label={t("Filter skills")}>
-        {filters.map((filter) => (
-          <button
-            key={filter}
-            type="button"
-            className="min-h-[2.2rem] max-w-full [border:0.0625rem_solid_var(--line)] bg-transparent rounded-[0.5rem] text-[0.6875rem] text-[color:var(--muted)] cursor-pointer px-3 py-[0.4375rem] aria-pressed:bg-[#e7edf4] aria-pressed:text-[#465e77] aria-pressed:border-[#dce4ed] hover:bg-[#edf1f7]"
-            aria-controls="skills-grid"
-            aria-pressed={activeFilter === filter}
-            onClick={() => setSelected(filter)}
-          >
-            {t(filter)}
-          </button>
-        ))}
-      </div>
-      <div id="skills-grid" className="skills-grid grid grid-cols-2 gap-[0.875rem] items-start compact:grid-cols-1">
-        {visibleSkills.map((skill) => (
-          <div key={skill.category} className="skill-card glass min-w-0 rounded-[1rem] [transition:transform_.2s,box-shadow_.2s] px-6 py-[1.375rem] compact:p-5 phone:p-4 hover:[transform:translateY(-0.1875rem)] hover:shadow-[0_0.5rem_1.5625rem_#2a3e5510]">
-            <h4 className="font-semibold text-[0.9375rem] tracking-[-0.015625rem] m-0 mb-2">{t(skill.category)}</h4>
-            <p className="text-[0.75rem] leading-[1.9] text-[color:var(--muted)] m-0"><Phrases text={skill.technologies} /></p>
-            {"note" in skill && <p className="mt-2 mb-0 text-[0.6875rem] leading-[1.7] text-[color:var(--muted)]">{t(skill.note)}</p>}
+      <div className="skills-grid grid grid-cols-2 gap-[0.875rem] compact:grid-cols-1">
+        {skills.map((skill) => (
+          <div key={skill.category} className="skill-card glass min-w-0 rounded-[1rem] px-6 py-[1.375rem] compact:p-5 phone:p-4">
+            <h3 className="font-semibold text-[0.9375rem] tracking-[-0.015625rem] m-0 mb-2">{t(skill.category)}</h3>
+            <p className="text-[0.75rem] leading-[1.9] text-[color:var(--muted)] m-0">
+              {"emphasis" in skill && (
+                <span className="block font-semibold text-[color:var(--accent)]"><Phrases text={skill.emphasis} /></span>
+              )}
+              <Phrases text={skill.technologies} />
+            </p>
           </div>
         ))}
       </div>
-      <p id="filter-status" className="sr-only" role="status" aria-atomic="true">
-        {selected === null ? "" : formatSkillCount(locale, visibleSkills.length)}
-      </p>
 
       <section aria-labelledby="ai-engineering-heading" className="glass mt-6 rounded-[1rem] px-6 py-5 compact:p-5 phone:p-4">
         <p className="m-0 mb-1 text-[0.625rem] font-semibold tracking-[0.10625rem] text-[color:var(--accent)]">{t("AI-Assisted Engineering")}</p>

@@ -11,7 +11,6 @@ type PersonalProject = {
   githubUrl: string;
   githubLabel: Message;
   status: "Live" | "In development";
-  previewNote?: Message;
 };
 
 const personalProjects: readonly PersonalProject[] = [
@@ -59,7 +58,6 @@ const personalProjects: readonly PersonalProject[] = [
     liveUrl: "https://travel-log-lake-omega.vercel.app",
     githubUrl: "https://github.com/fadiyaha30/travel-log",
     githubLabel: "Travel Log on GitHub",
-    previewNote: "The preview API may take longer on the first request after inactivity.",
   },
 ];
 
@@ -71,7 +69,7 @@ export default function Projects({ locale }: LocalizedProps) {
         <span className="number text-[0.625rem] text-[color:var(--muted)]" aria-hidden="true">03</span>
         <h2 className="font-[550] text-[1.375rem] tracking-[-0.0375rem] m-0 compact:text-[1.25rem]">{t("Personal projects")}</h2>
       </div>
-      <div className="personal-projects grid grid-cols-3 items-stretch gap-[0.875rem] mb-4 menu:grid-cols-1 has-[details[open]]:items-start">
+      <div className="personal-projects grid grid-cols-3 items-stretch gap-[0.875rem] mb-4 menu:grid-cols-1">
         {personalProjects.map((project) => (
           <article key={project.title} className="glass flex min-w-0 flex-col rounded-[1rem] px-[1.1875rem] py-[1.3125rem] compact:p-5 phone:p-4">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-3">
@@ -93,8 +91,7 @@ export default function Projects({ locale }: LocalizedProps) {
                 {project.details.map((detail) => <li key={detail}>{t(detail)}</li>)}
               </ul>
             </details>
-            <div className="mt-auto pt-2">
-              {project.previewNote && <p className="mt-1 mb-1 text-[0.625rem] leading-[1.7] text-[color:var(--muted)]">{t(project.previewNote)}</p>}
+            <div className="pt-2">
               <div className="flex flex-wrap gap-x-4 gap-y-1 text-[0.6875rem] font-medium text-[color:var(--accent)] [&>a]:inline-flex [&>a]:min-h-[2.2rem] [&>a]:items-center">
                 <WebsiteLink href={project.liveUrl}>{t(project.status === "Live" ? "Live app" : "Preview")}</WebsiteLink>
                 <WebsiteLink href={project.githubUrl}>{t(project.githubLabel)}</WebsiteLink>
