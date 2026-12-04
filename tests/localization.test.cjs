@@ -124,19 +124,49 @@ for (const locale of ['en', 'ja']) {
     assert.match(html, /mailto:fayadin.work@gmail.com/);
     assert.match(html, /https:\/\/github.com\/fadiyaha30/);
     const work = html.slice(html.indexOf('<section id="work"'), html.indexOf('<section id="skills"'));
-    assert.ok(work.indexOf('Futari · ふたり') > -1);
-    assert.ok(work.indexOf('Travel Log') > work.indexOf('Futari · ふたり'));
-    assert.doesNotMatch(work, /id="thesis"/);
-    assert.equal([...work.matchAll(/<details\b/g)].length, 2);
+    assert.match(work, /personal-projects grid grid-cols-3 .*menu:grid-cols-1/);
+    const projectCards = [...work.matchAll(/<article class="([^"]+)">(.*?)<\/article>/g)];
+    assert.deepEqual(projectCards.map(card => card[2].match(/<h3[^>]*>(.*?)<\/h3>/)[1]),
+      ['Futari · ふたり', 'JP-Dict', 'Travel Log']);
+    assert.equal(new Set(projectCards.map(card => card[1])).size, 1);
+    assert.doesNotMatch(work, /id="thesis"|Featured project|注目のプロジェクト|<img/);
+    const descriptions = [...work.matchAll(/<details\b([^>]*)>/g)];
+    assert.equal(descriptions.length, 3);
+    assert.ok(descriptions.every(detail => !/\bopen=/.test(detail[1])));
+    const expectedProjects = locale === 'ja' ? [
+      ['公開中', '二人で学ぶ日本語', '別々の端末で学習内容を同期し、二人で練習できるJLPT N3向けの学習アプリです。', '公開アプリを見る'],
+      ['公開中', '日本語辞書・学習アプリ', '辞書検索、文法レッスン、クイズ、学習記録などの個人向け機能を備えた日本語学習アプリです。', '公開アプリを見る'],
+      ['開発中', 'プライベートな旅行日記', '旅先でのメモや写真、食事の思い出をまとめ、選んだ旅行だけを共有できるように設計したプライベートな旅行日記です。', 'プレビューを見る'],
+    ] : [
+      ['Live', 'Collaborative Japanese Learning', 'An interactive JLPT N3 study app for two people, with synchronized learning activities across separate devices.', 'Live app'],
+      ['Live', 'Japanese Dictionary &amp; Learning App', 'A Japanese learning app combining dictionary search, grammar lessons, quizzes, and personalized study tools.', 'Live app'],
+      ['In development', 'Private Travel Diary', 'A private travel diary designed to keep notes, photos, and food memories together, with selective trip sharing.', 'Preview'],
+    ];
+    const projectStacks = [
+      ['Next.js', 'React', 'TypeScript', 'Supabase', 'Tailwind CSS', 'Vitest'],
+      ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Mantine', 'NextAuth.js', 'SQLite'],
+      ['Next.js', 'TypeScript', 'Laravel', 'Sanctum', 'PostgreSQL', 'Docker', 'Pest'],
+    ];
+    const travelArchitecture = locale === 'ja' ? /PostgreSQLを使うLaravel API.*同一オリジン.*Sanctum/ : /Laravel API.*PostgreSQL.*same origin.*Sanctum/;
+    const technicalEvidence = [/Supabase Realtime/, /JMdict.*Kuroshiro/, travelArchitecture];
+    for (const [index, [, , card]] of projectCards.entries()) {
+      const [status, subtitle, description, linkLabel] = expectedProjects[index];
+      const [overview, expandable] = card.split('<details');
+      const [details, actions] = expandable.split('</details>');
+      for (const copy of [status, subtitle, description]) assert.ok(overview.includes(`>${copy}<`));
+      assert.deepEqual([...overview.matchAll(/<span[^>]*bg-\[#e1e9f273\][^>]*>([^<]+)<\/span>/g)].map(match => match[1]), projectStacks[index]);
+      assert.doesNotMatch(overview, technicalEvidence[index]);
+      assert.match(details, technicalEvidence[index]);
+      assert.ok(actions.includes(`>${linkLabel}<`));
+    }
     assert.ok(education.includes('id="thesis"'));
-    const projectStatus = locale === 'ja'
-      ? ['公開中', '開発中', '実機2台での受け入れテストは今後の課題です。']
-      : ['>Live<', 'In development', 'Two-phone acceptance testing is still pending.'];
-    for (const label of projectStatus) assert.ok(work.includes(label));
-    assert.doesNotMatch(html, /JP-Dict|Cycling Pit Stops/);
+    assert.match(work, locale === 'ja' ? /実機2台での受け入れテストは今後の課題です。/ : /Two-phone acceptance testing is still pending./);
+    assert.doesNotMatch(html, /Cycling Pit Stops/);
     for (const url of [
       'https://futari-benkyoukai-n3.vercel.app',
       'https://github.com/fadiyaha30/futari',
+      'https://jp-dict-five.vercel.app/',
+      'https://github.com/fadiyaha30/jp-dict',
       'https://travel-log-lake-omega.vercel.app',
       'https://github.com/fadiyaha30/travel-log',
     ]) {
