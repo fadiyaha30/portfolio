@@ -7,13 +7,27 @@ type PersonalProject = {
   description: Message;
   details: readonly Message[];
   tags: readonly string[];
-  liveUrl: string;
+  liveUrl?: string;
   githubUrl: string;
   githubLabel: Message;
   status: "Live" | "In development";
 };
 
 const personalProjects: readonly PersonalProject[] = [
+  {
+    title: "Mini Me",
+    status: "In development",
+    subtitle: "Personal telepresence robot",
+    description: "A personal telepresence robot designed to connect with family remotely through real-time video calls and remote head movement. Currently in development, with a browser-based 3D simulator and automated software testing implemented.",
+    details: [
+      "WebRTC carries audio and video between the controller and robot pages. A Node.js server uses Express to serve the pages and WebSockets to relay call setup and receive head commands. The simulator shows pan, tilt, and servo pulse widths from the same driver in mock mode.",
+      "Node.js tests cover servo limits, motion smoothing, and the call signaling protocol. Playwright tests use a fake camera and microphone to exercise calls, reconnection, and the simulator.",
+      "The I²C servo driver and Raspberry Pi setup scripts are in place. The next step is to integrate the Pi, display, camera, and two servos, then calibrate the neck and test it on hardware with a PCA9685 controller.",
+    ],
+    tags: ["JavaScript", "Node.js", "Express", "WebRTC", "WebSockets", "Playwright"],
+    githubUrl: "https://github.com/fadiyaha30/mini-me-robot",
+    githubLabel: "Mini Me on GitHub",
+  },
   {
     title: "Futari · ふたり",
     status: "Live",
@@ -43,21 +57,6 @@ const personalProjects: readonly PersonalProject[] = [
     liveUrl: "https://jp-dict-five.vercel.app/",
     githubUrl: "https://github.com/fadiyaha30/jp-dict",
     githubLabel: "JP-Dict on GitHub",
-  },
-  {
-    title: "Travel Log",
-    status: "In development",
-    subtitle: "Private Travel Diary",
-    description: "A private travel diary designed to keep notes, photos, and food memories together, with selective trip sharing.",
-    details: [
-      "The monorepo pairs a Next.js frontend with a Laravel API and PostgreSQL. Next.js proxies API requests under the same origin so Sanctum can use session cookies.",
-      "Registration, email verification, and an account-gated trips page are implemented in the repository. Diary entries, photos, food logs, offline drafts, maps, and sharing are planned.",
-      "The documented deployment uses Vercel for the frontend, a Dockerized API on Render, and PostgreSQL on Neon. GitHub Actions runs Pest API tests against PostgreSQL and checks the Docker build.",
-    ],
-    tags: ["Next.js", "TypeScript", "Laravel", "Sanctum", "PostgreSQL", "Docker", "Pest"],
-    liveUrl: "https://travel-log-lake-omega.vercel.app",
-    githubUrl: "https://github.com/fadiyaha30/travel-log",
-    githubLabel: "Travel Log on GitHub",
   },
 ];
 
@@ -93,7 +92,7 @@ export default function Projects({ locale }: LocalizedProps) {
             </details>
             <div className="pt-2">
               <div className="flex flex-wrap gap-x-4 gap-y-1 text-[0.6875rem] font-medium text-[color:var(--accent)] [&>a]:inline-flex [&>a]:min-h-[2.2rem] [&>a]:items-center">
-                <WebsiteLink href={project.liveUrl}>{t(project.status === "Live" ? "Live app" : "Preview")}</WebsiteLink>
+                {project.liveUrl && <WebsiteLink href={project.liveUrl}>{t("Live app")}</WebsiteLink>}
                 <WebsiteLink href={project.githubUrl}>{t(project.githubLabel)}</WebsiteLink>
               </div>
             </div>
